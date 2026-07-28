@@ -1,0 +1,47 @@
+/* ============================================================
+   ОН КЛИНИК — Spacing, radii, borders, shadows, layout
+   The design is a 1920-wide canvas with a 60px page gutter,
+   1800px content column, 30px inter-card gutter and a small
+   2px "soft square" corner used on nearly every surface.
+   ============================================================ */
+:root {
+  /* — Spacing scale (px, drawn from the file's gaps/paddings) — */
+  --oc-space-1:   4px;
+  --oc-space-2:   10px;
+  --oc-space-3:   14px;
+  --oc-space-4:   16px;
+  --oc-space-5:   18px;
+  --oc-space-6:   20px;
+  --oc-space-7:   24px;
+  --oc-space-8:   30px;
+  --oc-space-9:   40px;
+  --oc-space-10:  50px;
+  --oc-space-11:  60px;
+  --oc-space-12:  80px;
+
+  /* — Layout — */
+  --oc-page-gutter:   60px;   /* left/right margin on 1920 canvas */
+  --oc-content-max:   1800px; /* content column width             */
+  --oc-col-gutter:    30px;   /* gutter between cards              */
+  --oc-nav-height:    116px;
+
+  /* — Radii — */
+  --oc-radius-xs:   2px;   /* cards, inputs, tags — the house corner */
+  --oc-radius-badge: 50px; /* stat/skill pills                       */
+  --oc-radius-pill: 60px;  /* buttons                                */
+  --oc-radius-full: 9999px;
+
+  /* — Border widths — */
+  --oc-border-hair:  0.5px; /* doubled inset+outset hairline */
+  --oc-border-thin:  1px;
+  --oc-border-thick: 4px;   /* dashed marker outline          */
+
+  /* — Shadows — */
+  --oc-shadow-card:   0px 4px 40px 0px rgba(0,0,0,0.10);
+  --oc-shadow-soft:   0px 2px 20px 0px rgba(0,0,0,0.06);
+  --oc-shadow-hair:   inset 0 0 0 0.5px var(--oc-ink), 0 0 0 0.5px var(--oc-ink);
+
+  /* — Blur (glass surfaces) — */
+  --oc-blur-nav:    34px;
+  --oc-blur-glass:  100px;
+}

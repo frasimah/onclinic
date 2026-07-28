@@ -1,0 +1,13 @@
+/* ============================================================
+   ОН КЛИНИК — Блефаропластика landing page (static build)
+   Global entry point. A manifest of @imports only.
+   Tokens are transcribed verbatim from the design export;
+   components.css / page.css translate the export's React
+   inline styles into classes with the same exact values.
+   ============================================================ */
+@import url("./tokens/fonts.css");
+@import url("./tokens/colors.css");
+@import url("./tokens/typography.css");
+@import url("./tokens/spacing.css");
+@import url("./css/components.css");
+@import url("./css/page.css");

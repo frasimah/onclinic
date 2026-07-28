@@ -1,0 +1,59 @@
+/* ============================================================
+   ОН КЛИНИК — Color tokens
+   Values transcribed verbatim from the source .fig.
+   ============================================================ */
+:root {
+  /* — Ink / neutrals — */
+  --oc-ink:            #101010; /* rgb(16,16,16)  primary text, borders */
+  --oc-ink-15:         #0f0f0f; /* rgb(15,15,15) */
+  --oc-black:          #000000;
+  --oc-white:          #ffffff;
+  --oc-off-white:      #fefefe; /* rgb(254,254,254) card fills */
+
+  /* — Greys — */
+  --oc-grey-800:       #565656; /* rgb(86,86,86)   secondary text, dark pill fill */
+  --oc-grey-500:       #969696; /* rgb(150,150,150) meta / captions */
+  --oc-grey-400:       #acacac; /* rgb(172,172,172) muted text, footnotes */
+  --oc-grey-300:       #cacaca; /* rgb(202,202,202) hairline borders */
+  --oc-grey-200:       #e4e4e4; /* rgb(228,228,228) */
+  --oc-grey-100:       #f5f5f5; /* rgb(245,245,245) tint surface */
+
+  /* — Brand red — */
+  --oc-red:            #cd1719; /* rgb(205,23,25)  primary action, accent */
+  --oc-red-deep:       #560000; /* rgb(86,0,0)     deep decorative red */
+
+  /* — Warm & botanical surfaces — */
+  --oc-sage:           #eeefe8; /* rgb(238,239,232) callout / tab surface */
+  --oc-sage-solid:     #c7cab4; /* rgb(199,202,180) glass nav fill */
+  --oc-cream:          #fff7f1; /* rgb(255,247,241) warm chip surface */
+
+  /* — Accent / links — */
+  --oc-blue-select:    #5a97df; /* rgb(90,151,223) active outline */
+  --oc-link:           #176fb8; /* rgb(23,111,184) inline text link */
+
+  /* — Footer — */
+  --oc-footer:         #4b4b4b; /* rgb(75,75,75)   footer ground */
+
+  /* — Category accents (small decorative dots / tags) — */
+  --oc-cat-brown:      #844c16; /* rgb(132,76,22) */
+  --oc-cat-magenta:    #8c1b86; /* rgb(140,27,134) */
+  --oc-cat-cyan:       #1dbbee; /* rgb(29,187,238) */
+  --oc-cat-orange:     #e07037; /* rgb(224,112,55) */
+  --oc-cat-amber:      #f09a38; /* rgb(240,154,56) */
+  --oc-cat-indigo:     #5c4998; /* rgb(92,73,152) */
+
+  /* — Semantic aliases — */
+  --oc-text:           var(--oc-ink);
+  --oc-text-secondary: var(--oc-grey-800);
+  --oc-text-muted:     var(--oc-grey-400);
+  --oc-text-meta:      var(--oc-grey-500);
+  --oc-text-invert:    var(--oc-white);
+  --oc-border:         var(--oc-grey-300);
+  --oc-border-strong:  var(--oc-ink);
+  --oc-surface:        var(--oc-white);
+  --oc-surface-tint:   var(--oc-grey-100);
+  --oc-surface-sage:   var(--oc-sage);
+  --oc-surface-cream:  var(--oc-cream);
+  --oc-action:         var(--oc-red);
+  --oc-focus:          var(--oc-blue-select);
+}
