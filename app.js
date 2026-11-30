@@ -372,8 +372,7 @@
   /* аккордеон подвала на телефоне */
   $$("[data-acc]").forEach((b) => b.addEventListener("click", () => { if (mobile.matches) b.parentElement.classList.toggle("is-open"); }));
 
-  /* красивая маска телефона (+7 (___) ___-__-__ с живой подсказкой и умным Backspace) */
-  const MASK_TEMPLATE = "+7 (___) ___-__-__";
+  /* красивая маска телефона (+7 (999) 123-45-67 с умным Backspace и индикатором готовности) */
   const formatPhone = (raw) => {
     let d = raw.replace(/\D/g, "");
     if (!d) return "";
@@ -393,68 +392,94 @@
   $$("[data-phone], input[type='tel']").forEach((phone) => {
     if (phone.dataset.maskReady) return;
     phone.dataset.maskReady = "1";
+    phone.setAttribute("placeholder", "+7 (999) 123-45-67");
     const field = phone.closest(".field, .rfield");
-    let ghost = null;
-    if (field) {
-      field.classList.add("field--phone");
-      ghost = document.createElement("span");
-      ghost.className = "phone-ghost";
-      ghost.setAttribute("aria-hidden", "true");
-      field.appendChild(ghost);
-    }
-    const syncGhost = () => {
-      const val = phone.value;
-      const digits = val.replace(/\D/g, "");
-      if (field) {
-        field.classList.toggle("is-phone-valid", digits.length === 11);
-        field.classList.toggle("is-phone-active", document.activeElement === phone || val.length > 0);
-      }
-      if (!ghost) return;
-      if (!val) {
-        ghost.innerHTML = "";
-        return;
-      }
-      const rest = MASK_TEMPLATE.slice(val.length);
-      const cs = getComputedStyle(phone);
-      ghost.style.font = cs.font;
-      ghost.style.paddingLeft = cs.paddingLeft;
-      ghost.innerHTML = `<span class="phone-ghost__typed">${val}</span><span class="phone-ghost__rest">${rest}</span>`;
+    if (field) field.classList.add("field--phone");
+    const syncState = () => {
+      const digits = phone.value.replace(/\D/g, "");
+      if (field) field.classList.toggle("is-phone-valid", digits.length === 11);
     };
     phone.addEventListener("focus", () => {
       if (!phone.value.trim()) phone.value = "+7 (";
-      syncGhost();
+      syncState();
     });
     phone.addEventListener("blur", () => {
       if (phone.value.replace(/\D/g, "").length <= 1) phone.value = "";
-      syncGhost();
+      syncState();
     });
     phone.addEventListener("keydown", (e) => {
       if (e.key === "Backspace" && phone.selectionStart === phone.selectionEnd) {
         const v = phone.value;
-        if (v === "+7 (" || v === "+7") { phone.value = ""; e.preventDefault(); syncGhost(); return; }
+        if (v === "+7 (" || v === "+7") { phone.value = ""; e.preventDefault(); syncState(); return; }
         if (/[\s\-()]$/.test(v)) {
           const digits = v.replace(/\D/g, "").slice(0, -1);
           phone.value = digits.length > 1 ? formatPhone(digits) : "+7 (";
           e.preventDefault();
-          syncGhost();
+          syncState();
         }
       }
     });
     phone.addEventListener("input", () => {
       const digits = phone.value.replace(/\D/g, "");
       phone.value = digits.length <= 1 ? (digits ? "+7 (" : "") : formatPhone(digits);
-      syncGhost();
+      syncState();
     });
-    syncGhost();
+    syncState();
   });
 
-  /* интерактивный световой градиент-шейдер ховером на .btn--primary */
+  /* аккордеон «Вопрос-ответ» на всех страницах (где li.faq__q без <details>) */
+  const FAQ_ANSWERS = {
+    "отек после операции": "Да, умеренный отёк в первые 7–14 дней — естественный этап восстановления тканей. Для ускорения реабилитации в клинике назначают микротоковую терапию и аппаратный лимфодренаж.",
+    "видны шрамы после блефаропластики": "Разрез проходит в естественной складке верхнего века или по ресничному краю нижнего века. После полного заживления (обычно 2–3 месяца) след практически незаметен.",
+    "подготовиться к операции": "Перед операцией проводится бесплатная консультация хирурга и стандартное предоперационное обследование: общий и биохимический анализ крови, коагулограмма, ЭКГ и консультация анестезиолога. Все анализы можно сдать в клинике за один день.",
+    "вернуться к работе": "К офисной работе и привычному ритму большинство пациентов возвращаются через 7–10 дней после снятия фиксирующей повязки. Интенсивные физические нагрузки ограничивают на 3–4 недели.",
+    "какой наркоз используется": "В собственной операционной ОН КЛИНИК применяется современный безопасный эндотрахеальный или внутривенный наркоз под непрерывным контролем опытного анестезиолога-реаниматолога.",
+    "входит в стоимость операции": "В стоимость входят операция, наркоз, пребывание в комфортабельном стационаре и послеоперационные осмотры. В клинике доступна беспроцентная рассрочка — подробности уточняйте на консультации."
+  };
+  $$("li.faq__q").forEach((li) => {
+    if (li.closest("details") || li.dataset.faqReady) return;
+    li.dataset.faqReady = "1";
+    const qText = (li.textContent || "").trim();
+    const low = qText.toLowerCase();
+    const key = Object.keys(FAQ_ANSWERS).find((k) => low.includes(k));
+    const ansText = key ? FAQ_ANSWERS[key] : "Точный ответ с учётом ваших индивидуальных особенностей врач даст на бесплатной очной консультации в ОН КЛИНИК.";
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "faq__head";
+    head.setAttribute("aria-expanded", "false");
+    while (li.firstChild) head.appendChild(li.firstChild);
+    const body = document.createElement("div");
+    body.className = "faq__ans";
+    body.innerHTML = `<div class="faq__ans-in"><p class="b muted">${ansText}</p></div>`;
+    li.classList.add("faq__item");
+    li.appendChild(head);
+    li.appendChild(body);
+    head.addEventListener("click", () => {
+      const open = li.classList.toggle("is-open");
+      head.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  /* мягкий световой градиент-шейдер с плавной инерцией на .btn--primary */
   if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     $$(".btn--primary").forEach((btn) => {
+      let tx = 50, ty = 50, cx = 50, cy = 50, raf = 0;
+      const tick = () => {
+        cx += (tx - cx) * 0.14;
+        cy += (ty - cy) * 0.14;
+        btn.style.setProperty("--mx", cx.toFixed(1) + "%");
+        btn.style.setProperty("--my", cy.toFixed(1) + "%");
+        if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          raf = 0;
+        }
+      };
       btn.addEventListener("pointermove", (e) => {
         const r = btn.getBoundingClientRect();
-        btn.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-        btn.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+        tx = (e.clientX - r.left) / r.width * 100;
+        ty = (e.clientY - r.top) / r.height * 100;
+        if (!raf) raf = requestAnimationFrame(tick);
       }, { passive: true });
     });
   }

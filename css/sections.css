@@ -4,6 +4,7 @@
 /* ---------- общее для разделов ---------- */
 .sx-rule { height: 21px; display: flex; align-items: center; }
 .sx-rule::before { content: ""; flex: 1; height: 1px; background: var(--line); }
+@media (min-width: 768px) { .sx-rule + .sec-line { border-top: 0; } }
 .sx-head__text { flex: 1 1 0; min-width: 0; display: grid; gap: clamp(12px, calc(12px + 4 * (100vw - 390px) / 1530), 16px); max-width: 1038px; }
 .sx-head__text .bl { max-width: 783px; }
 .sx-sec { padding-bottom: clamp(28px, calc(28px + 32 * (100vw - 390px) / 1530), 60px); }
