@@ -1,0 +1,4 @@
+.vercel
+assets/raw
+.DS_Store
+**/__pycache__/
