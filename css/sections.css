@@ -55,7 +55,7 @@
 .sx-dir .dir__text { gap: 14px; }
 
 /* популярные операции */
-.sx-ops { gap: 30px; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+.sx-ops { gap: 30px; padding: 6px var(--gutter) 24px; scroll-padding-inline: var(--gutter); }
 .sx-op { width: 336px; display: flex; flex-direction: column; gap: 30px; }
 .sx-op__photo { aspect-ratio: 336 / 480; overflow: hidden; }
 .sx-op__photo img, .sx-ak__photo img, .sx-kd__photo img, .sx-eq__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }

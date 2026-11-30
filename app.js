@@ -372,23 +372,95 @@
   /* аккордеон подвала на телефоне */
   $$("[data-acc]").forEach((b) => b.addEventListener("click", () => { if (mobile.matches) b.parentElement.classList.toggle("is-open"); }));
 
-  /* формы записи (блок на странице и окно): маска телефона и проверка */
-  $$("[data-form]").forEach((form) => {
-    const phone = $("[data-phone]", form);
-    phone.addEventListener("input", () => {
-      let d = phone.value.replace(/\D/g, "");
-      if (d.startsWith("8")) d = "7" + d.slice(1);
-      if (!d.startsWith("7")) d = "7" + d;
-      d = d.slice(0, 11);
-      const p = d.slice(1);
-      let out = "+7";
-      if (p.length) out += " (" + p.slice(0, 3);
-      if (p.length >= 3) out += ")";
-      if (p.length > 3) out += " " + p.slice(3, 6);
-      if (p.length > 6) out += "-" + p.slice(6, 8);
-      if (p.length > 8) out += "-" + p.slice(8, 10);
-      phone.value = out;
+  /* красивая маска телефона (+7 (___) ___-__-__ с живой подсказкой и умным Backspace) */
+  const MASK_TEMPLATE = "+7 (___) ___-__-__";
+  const formatPhone = (raw) => {
+    let d = raw.replace(/\D/g, "");
+    if (!d) return "";
+    if (d.startsWith("8")) d = "7" + d.slice(1);
+    else if (!d.startsWith("7")) d = "7" + d;
+    d = d.slice(0, 11);
+    const p = d.slice(1);
+    let out = "+7";
+    if (p.length) out += " (" + p.slice(0, 3);
+    if (p.length >= 3) out += ")";
+    if (p.length > 3) out += " " + p.slice(3, 6);
+    if (p.length > 6) out += "-" + p.slice(6, 8);
+    if (p.length > 8) out += "-" + p.slice(8, 10);
+    return out;
+  };
+
+  $$("[data-phone], input[type='tel']").forEach((phone) => {
+    if (phone.dataset.maskReady) return;
+    phone.dataset.maskReady = "1";
+    const field = phone.closest(".field, .rfield");
+    let ghost = null;
+    if (field) {
+      field.classList.add("field--phone");
+      ghost = document.createElement("span");
+      ghost.className = "phone-ghost";
+      ghost.setAttribute("aria-hidden", "true");
+      field.appendChild(ghost);
+    }
+    const syncGhost = () => {
+      const val = phone.value;
+      const digits = val.replace(/\D/g, "");
+      if (field) {
+        field.classList.toggle("is-phone-valid", digits.length === 11);
+        field.classList.toggle("is-phone-active", document.activeElement === phone || val.length > 0);
+      }
+      if (!ghost) return;
+      if (!val) {
+        ghost.innerHTML = "";
+        return;
+      }
+      const rest = MASK_TEMPLATE.slice(val.length);
+      const cs = getComputedStyle(phone);
+      ghost.style.font = cs.font;
+      ghost.style.paddingLeft = cs.paddingLeft;
+      ghost.innerHTML = `<span class="phone-ghost__typed">${val}</span><span class="phone-ghost__rest">${rest}</span>`;
+    };
+    phone.addEventListener("focus", () => {
+      if (!phone.value.trim()) phone.value = "+7 (";
+      syncGhost();
     });
+    phone.addEventListener("blur", () => {
+      if (phone.value.replace(/\D/g, "").length <= 1) phone.value = "";
+      syncGhost();
+    });
+    phone.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace" && phone.selectionStart === phone.selectionEnd) {
+        const v = phone.value;
+        if (v === "+7 (" || v === "+7") { phone.value = ""; e.preventDefault(); syncGhost(); return; }
+        if (/[\s\-()]$/.test(v)) {
+          const digits = v.replace(/\D/g, "").slice(0, -1);
+          phone.value = digits.length > 1 ? formatPhone(digits) : "+7 (";
+          e.preventDefault();
+          syncGhost();
+        }
+      }
+    });
+    phone.addEventListener("input", () => {
+      const digits = phone.value.replace(/\D/g, "");
+      phone.value = digits.length <= 1 ? (digits ? "+7 (" : "") : formatPhone(digits);
+      syncGhost();
+    });
+    syncGhost();
+  });
+
+  /* интерактивный световой градиент-шейдер ховером на .btn--primary */
+  if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".btn--primary").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        btn.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      }, { passive: true });
+    });
+  }
+
+  /* формы записи (блок на странице и окно): проверка */
+  $$("[data-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       let ok = true;
