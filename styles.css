@@ -894,13 +894,13 @@ body.is-locked { overflow: hidden; }
   .btn--primary:hover { transform: translateY(-1.5px); box-shadow: 0 12px 28px -6px rgba(205, 23, 25, .46), 0 0 0 1px rgba(255, 255, 255, .14) inset; }
   .ftr .btn--primary:hover { box-shadow: 0 0 32px -4px rgba(235, 42, 48, .55), 0 10px 24px -6px rgba(205, 23, 25, .45), 0 0 0 1px rgba(255, 220, 210, .22) inset; }
   .btn--primary:active { transform: translateY(0) scale(.97); }
-  .btn--secondary:hover, .btn--micro:hover, .mega__all:hover { transform: translateY(-1.5px); box-shadow: 0 10px 24px -8px rgba(16, 16, 16, .18), inset 0 1px 0 rgba(255,255,255,.95); }
-  .btn--secondary:active, .btn--micro:active, .mega__all:active { transform: translateY(0) scale(.97); }
-  .btn--outline:hover { transform: translateY(-1px); border-color: var(--graphite); background: rgba(16, 16, 16, .025); }
-  .btn--outline:active { transform: translateY(0) scale(.97); }
+  .btn--secondary:hover, .btn--micro:hover, .mega__all:hover { background: var(--graphite); color: #fff; transform: translateY(-1.5px); box-shadow: 0 12px 26px -8px rgba(16, 16, 16, .38); }
+  .btn--secondary:active, .btn--micro:active, .mega__all:active { background: #000; color: #fff; transform: translateY(0) scale(.97); box-shadow: 0 4px 12px -4px rgba(16, 16, 16, .3); }
+  .btn--outline:hover { transform: translateY(-1px); background: var(--graphite); border-color: var(--graphite); color: #fff; }
+  .btn--outline:active { transform: translateY(0) scale(.97); background: #000; border-color: #000; color: #fff; }
 
-  .snav__btn:hover:not(:disabled) { transform: translateY(-1.5px) scale(1.04); box-shadow: 0 10px 22px -6px rgba(16, 16, 16, .18), inset 0 1px 0 rgba(255,255,255,.95); }
-  .snav__btn:active:not(:disabled) { transform: scale(.93); }
+  .snav__btn:hover:not(:disabled) { background: var(--graphite); color: #fff; transform: translateY(-1.5px) scale(1.04); box-shadow: 0 12px 24px -6px rgba(16, 16, 16, .36); }
+  .snav__btn:active:not(:disabled) { background: #000; color: #fff; transform: scale(.93); }
   .hdr__icon:hover { transform: scale(1.07); background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .92); }
   .hdr__icon:active { transform: scale(.93); }
   .hdr__phone:hover { opacity: .82; }
