@@ -964,6 +964,19 @@ li.faq__item.is-open .faq__ans { grid-template-rows: 1fr; opacity: 1; }
   .faq__ans-in p { padding-bottom: 16px; }
 }
 
+/* Временно скрыта верхняя полоса города */
+.hdr__city { display: none !important; }
+:root { --hdr-h: 116px; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root { --hdr-h: 80px; }
+  .hero { padding-top: 80px; }
+}
+@media (max-width: 767px) {
+  :root { --hdr-h: 60px; }
+  body { padding-top: 60px; }
+  .mmenu { padding-top: 68px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .js [data-reveal], .js [data-reveal="fade"], .js [data-reveal="zoom"] { opacity: 1; transform: none; filter: none; clip-path: none; transition: opacity .2s ease; }
