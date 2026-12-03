@@ -52,20 +52,20 @@ def toolbar(video):
     """«Только с видео» (переход между отзывами и видеоотзывами) и кнопка окна «Оставить отзыв»."""
     href, on = (R["otzyvy"], " is-on") if video else (R["video"], "")
     return f'''<div class="rv__bar">
-    <a class="rv-switch{on}" href="{href}" role="switch" aria-checked="{"true" if video else "false"}" data-rswitch><span class="rv-switch__track"></span><span>Только с{NB}видео</span></a>
-    <button class="btn btn--primary rv__add" type="button" data-rmodal-open aria-haspopup="dialog" aria-controls="rmodal">Оставить отзыв</button>
+    <a class="rv-switch{on} js-rswitch" href="{href}" role="switch" aria-checked="{"true" if video else "false"}"><span class="rv-switch__track"></span><span>Только с{NB}видео</span></a>
+    <button class="btn btn--primary rv__add js-rmodal-open" type="button" aria-haspopup="dialog" aria-controls="rmodal">Оставить отзыв</button>
   </div>'''
 
 
 def reviews_grid():
-    return "".join(f'''<article class="rv-item rv-card" data-reveal style="--i:{i % 2}">
+    return "".join(f'''<article class="rv-item rv-card js-reveal" style="--i:{i % 2}">
       {_body(n, t, d)}
       {_doc(doc)}
     </article>''' for i, (n, t, d, doc) in enumerate(REVIEWS))
 
 
 def videos_grid():
-    return "".join(f'''<article class="rv-item vrev" data-reveal style="--i:{i % 2}">
+    return "".join(f'''<article class="rv-item vrev js-reveal" style="--i:{i % 2}">
       <div class="vrev__media" style="--mx:{mx}">
         <img src="{IMG}/{img}.webp" alt="{e(n)} — видеоотзыв" loading="{"eager" if i < 2 else "lazy"}" width="1536" height="{822 if img == "sergey" else 875}">
         <button class="vrev__play" type="button" aria-label="Смотреть видеоотзыв: {e(n)}">{PLAY}</button>
@@ -79,19 +79,26 @@ def videos_grid():
 
 def modal():
     docs = "".join(f'<option>{e(d[0])}</option>' for d in B.DOCS)
-    return f'''<div class="rmodal" id="rmodal" data-rmodal aria-hidden="true">
-  <div class="rmodal__shade" data-rmodal-close></div>
+    return f'''<div class="rmodal js-rmodal" id="rmodal" aria-hidden="true">
+  <div class="rmodal__shade js-rmodal-close"></div>
   <div class="rmodal__box" role="dialog" aria-modal="true" aria-labelledby="rmodal-title" tabindex="-1">
-    <button class="rmodal__close" type="button" data-rmodal-close aria-label="Закрыть">{CROSS}</button>
+    <button class="rmodal__close js-rmodal-close" type="button" aria-label="Закрыть">{CROSS}</button>
     <h2 class="h2" id="rmodal-title">Оставить отзыв</h2>
-    <form class="rmodal__form" data-rform novalidate>
+    <form class="rmodal__form js-rform" novalidate>
       <div class="rmodal__fields">
         <label class="rfield"><input name="name" type="text" placeholder="Ваше имя" autocomplete="name" aria-label="Ваше имя"></label>
         <label class="rfield rfield--select"><select name="doctor" aria-label="Врач"><option value="" selected>Врач</option>{docs}</select>{SEL_CHEV}</label>
         <label class="rfield rfield--area"><textarea name="text" placeholder="Текст отзыва: *" required aria-label="Текст отзыва"></textarea></label>
-        <p class="rmodal__consent">Нажимая кнопку "Отправить", вы даете согласие на{NB}<a href="#">обработку персональных данных</a></p>
       </div>
+      <label class="consent-check rmodal__consent">
+        <input class="js-consent" type="checkbox" name="consent" required>
+        <span>Я даю согласие на{NB}<a href="{R["pacientam"]}">обработку персональных данных</a></span>
+      </label>
       <button class="btn btn--secondary rmodal__send" type="submit">Отправить</button>
+      <div class="form-note-wrap" aria-live="polite">
+        <p class="b form-note form-note--ok js-form-ok" hidden>Спасибо! Ваш отзыв отправлен на модерацию.</p>
+        <p class="b form-note form-note--err js-form-err" hidden>Напишите текст отзыва и подтвердите согласие на обработку персональных данных.</p>
+      </div>
     </form>
   </div>
 </div>'''

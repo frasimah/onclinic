@@ -28,13 +28,13 @@ def filters():
             f'<button class="fchip{" is-on" if i == 0 else ""}" type="button" aria-pressed="{"true" if i == 0 else "false"}">{e(t)}</button>'
             for i, t in enumerate(items))
         rows.append(f'<div class="vf__row"><span class="vf__label">{e(label)}</span>'
-                    f'<div class="vf__chips track" role="group" aria-label="{e(label)}" data-filter>{chips}</div></div>')
-    return f'<div class="vf" data-reveal style="--i:1">{"".join(rows)}</div>'
+                    f'<div class="vf__chips track js-filter" role="group" aria-label="{e(label)}">{chips}</div></div>')
+    return f'<div class="vf js-reveal" style="--i:1">{"".join(rows)}</div>'
 
 
 def doctors():
-    cards = re.findall(r'<article class="doc".*?</article>', B.doctors(), re.S)
-    return f'''<section class="vlist">
+    cards = re.findall(r'<article class="doc\b.*?</article>', B.doctors(), re.S)
+    return f'''<section class="vlist"><h2 class="sr-only">Список врачей</h2>
   <div class="docs docs--list wrap">{"".join(cards)}</div>
   <div class="vlist__more wrap"><button class="btn btn--secondary vlist__btn" type="button">Показать ещё</button></div>
 </section>'''
@@ -42,7 +42,7 @@ def doctors():
 
 def team():
     return f'''<section class="team wrap">
-  <div class="team__photo" data-reveal="fade"><picture><source media="(max-width: 767px)" srcset="{IMG}/team-m.webp"><img src="{IMG}/team.webp" alt="Врачи ОН КЛИНИК" loading="lazy" width="2400" height="1056"></picture></div>
+  <div class="team__photo js-reveal js-reveal--fade"><picture><source media="(max-width: 767px)" srcset="{IMG}/team-m.webp"><img src="{IMG}/team.webp" alt="Врачи ОН КЛИНИК" loading="lazy" width="2400" height="1056"></picture></div>
 </section>'''
 
 

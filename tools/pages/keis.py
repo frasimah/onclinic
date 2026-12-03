@@ -87,7 +87,7 @@ def hero():
   </figure>
   <div class="khero__info">
     <p class="khero__date">14.05.2026</p>
-    <h1 class="khero__title" data-reveal>{e(TITLE)}</h1>
+    <h1 class="khero__title js-reveal">{e(TITLE)}</h1>
     <p class="kc-txt">{e(LEAD)}</p>
     <div class="kdoc">
       <img class="kdoc__photo" src="{IMG}/doctor.webp" alt="Глебова Юлия Борисовна" width="103" height="100">
@@ -108,10 +108,10 @@ def hero():
 
 
 def why():
-    cards = "".join(f'<div class="kwhy__card" data-reveal style="--i:{i}"><span class="kwhy__num">{n}</span><p class="kc-txt">{e(t)}</p></div>'
+    cards = "".join(f'<div class="kwhy__card js-reveal" style="--i:{i}"><span class="kwhy__num">{n}</span><p class="kc-txt">{e(t)}</p></div>'
                     for i, (n, t) in enumerate(REASONS))
     return f'''<section class="kwhy kline wrap">
-  <p class="kwhy__intro" data-reveal>{e(INTRO)}</p>
+  <p class="kwhy__intro js-reveal">{e(INTRO)}</p>
   <div class="kwhy__cards">{cards}</div>
   <blockquote class="kquote">{e(ACCENT)}</blockquote>
   <p class="kc-txt kwhy__after">{e(AFTER)}</p>
@@ -128,7 +128,7 @@ def patients():
       {C.compare(f"{IMG}/{key}-before.webp", f"{IMG}/{key}-after.webp", w, h, note)}
       <figcaption class="cap muted">{e(cap)}</figcaption>
     </figure>
-    <div class="kpat__text"><h2 class="h3" data-reveal>{e(title)}</h2>{ps}{q}</div>
+    <div class="kpat__text"><h2 class="h3 js-reveal">{e(title)}</h2>{ps}{q}</div>
   </article>''')
     return f'<section class="kpat kline wrap">{"".join(items)}</section>'
 
@@ -136,8 +136,8 @@ def patients():
 def like():
     acts = "".join(f'<p class="b">{e(t)}</p>' for t in ACT)
     return f'''<section class="klike kline wrap">
-  <div class="klike__text"><h2 class="h2" data-reveal>Вам нравится результат?</h2><p class="kc-txt">{e(LIKE)}</p></div>
-  <div class="klike__box" data-reveal>
+  <div class="klike__text"><h2 class="h2 js-reveal">Вам нравится результат?</h2><p class="kc-txt">{e(LIKE)}</p></div>
+  <div class="klike__box js-reveal">
     <div class="klike__copy"><h3 class="klike__title">Довольно ждать, пора действовать!</h3><div class="klike__ps">{acts}</div></div>
     <a class="btn btn--primary" href="#zapis">Записаться на консультацию</a>
   </div>
@@ -146,13 +146,13 @@ def like():
 
 def other():
     cards = "".join(C.card(k, more=False, reveal=False) for k in OTHER)
-    desktop = f'''<section class="kother" data-carousel>
-  <div class="sec-head wrap"><h2 class="h2" data-reveal>Другие кейсы</h2>{B.snav("Другие кейсы")}</div>
-  <div class="track kother__track" data-track>{cards}</div>
+    desktop = f'''<section class="kother js-carousel">
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Другие кейсы</h2>{B.snav("Другие кейсы")}</div>
+  <div class="track kother__track js-track">{cards}</div>
   <div class="sec-btn wrap"><a class="btn btn--secondary" href="{R["keisy"]}">Смотреть все кейсы</a></div>
 </section>'''
     # на телефоне в макете — блок «Примеры работ» Главной под заголовком «Другие кейсы»
-    mobile = (B.cases().replace('<section class="sec-line" data-carousel>', '<section class="sec-line kother-m" data-carousel>', 1)
+    mobile = (B.cases().replace('<section class="sec-line js-carousel">', '<section class="sec-line kother-m js-carousel">', 1)
               .replace(">Примеры работ<", ">Другие кейсы<").replace('aria-label="Примеры работ:', 'aria-label="Другие кейсы:'))
     return desktop + "\n" + mobile
 
@@ -160,10 +160,10 @@ def other():
 def expert():
     ps = "".join(f'<p class="kexpert__p">{e(p)}</p>' for p in EXPERT)
     return f'''<section class="kexpert kline wrap">
-  <h2 class="h2 kexpert__title" data-reveal>Экспертное мнение врача</h2>
-  <div class="kexpert__body" data-reveal style="--i:1">{ps}</div>
+  <h2 class="h2 kexpert__title js-reveal">Экспертное мнение врача</h2>
+  <div class="kexpert__body js-reveal" style="--i:1">{ps}</div>
   <hr class="kexpert__rule">
-  <div class="kexpert__doc" data-reveal style="--i:2">
+  <div class="kexpert__doc js-reveal" style="--i:2">
     <img class="kexpert__photo" src="/assets/img/doc3.webp" alt="Зиятдинов Халиль Камилевич" width="160" height="232" loading="lazy">
     <p class="bl kexpert__name">Зиятдинов Халиль Камилевич</p>
     <p class="b muted">Пластический хирург</p>
@@ -173,13 +173,13 @@ def expert():
 
 def prices():
     items = "".join(
-        f'''<div class="kprice__item" data-reveal style="--i:{i}">
+        f'''<div class="kprice__item js-reveal" style="--i:{i}">
       <h3 class="h4">{e(name)}</h3>
       <p class="kprice__val"><span class="h3">{e(price)}</span>{f'<s class="bl muted">{e(old)}</s>' if old else ''}</p>
     </div>''' for i, (name, price, old) in enumerate(PRICES)
     )
     return f'''<section class="kprice sec-line">
-  <div class="sec-head wrap"><h2 class="h2" data-reveal>Стоимость услуг</h2></div>
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Стоимость услуг</h2></div>
   <div class="kprice__grid wrap">{items}</div>
 </section>'''
 
@@ -187,12 +187,12 @@ def prices():
 def clinic_trust():
     awards_html = B.awards().replace(
         '<div class="awards wrap">',
-        '<div class="sec-head wrap"><h2 class="h2" data-reveal>Достижения и награды клиники</h2></div>\n  <div class="awards wrap">',
+        '<div class="sec-head wrap"><h2 class="h2 js-reveal">Достижения и награды клиники</h2></div>\n  <div class="awards wrap">',
         1,
     )
     stats_html = B.stats().replace(
         '<div class="stats wrap"',
-        '<div class="sec-head wrap"><h2 class="h2" data-reveal>Почему выбирают нас</h2></div>\n  <div class="stats wrap"',
+        '<div class="sec-head wrap"><h2 class="h2 js-reveal">Почему выбирают нас</h2></div>\n  <div class="stats wrap"',
         1,
     )
     tour = f'<div class="sec-btn wrap ktour"><a class="btn btn--secondary" href="{R["klinika"]}">Смотреть 3D-тур</a></div>'

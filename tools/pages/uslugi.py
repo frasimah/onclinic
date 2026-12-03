@@ -55,15 +55,17 @@ def row(it):
     lv, name = it["level"], it["name"]
     price = f'<p class="sx-row__price"><span class="sx-row__now">{it["price"]}</span>{f'<s class="lbl muted">{it["old"]}</s>' if it["old"] else ""}</p>' if it["price"] else ""
     tog = ""
+    expandable = lv < 2 and bool(it["children"])
     if lv < 2:
         if it["children"]:
-            tog = f'<button class="sx-row__tog" type="button" aria-expanded="{"true" if it["open"] else "false"}" aria-label="{e(name)}: показать услуги" data-sx-tog>{TRI}</button>'
+            tog = f'<button class="sx-row__tog js-sx-tog" type="button" aria-expanded="{"true" if it["open"] else "false"}" aria-label="{e(name)}: показать услуги">{TRI}</button>'
         else:
             tog = f'<span class="sx-row__tog" aria-hidden="true">{TRI}</span>'
     name_cls = "h4" if lv == 0 else "bl"
     first, _, last = name.rpartition(" ")  # стрелка на телефоне не отрывается от последнего слова
     label = f'{e(first)} <span class="sx-nw">{e(last)}{ARR}</span>' if first else f'<span class="sx-nw">{e(last)}{ARR}</span>'
-    return f'''<div class="sx-row sx-row--l{lv}">
+    exp_cls = " sx-row--expandable js-sx-row" if expandable else ""
+    return f'''<div class="sx-row sx-row--l{lv}{exp_cls}">
         <a class="sx-row__name {name_cls}" href="{by_label(name)}">{label}</a>{price}
         <a class="btn btn--secondary sx-row__btn" href="{by_label(name)}">Подробнее</a>{tog}
       </div>'''
@@ -76,7 +78,7 @@ def tree(items):
         if it["children"]:
             box = " sx-sub__in--boxes" if it["level"] == 1 else ""
             sub = f'<div class="sx-sub"><div class="sx-sub__in{box}">{tree(it["children"])}</div></div>'
-        cls = f'sx-item sx-item--l{it["level"]}' + (" is-open" if it["open"] else "")
+        cls = f'sx-item sx-item--l{it["level"]} js-sx-item' + (" is-open" if it["open"] else "")
         out.append(f'<div class="{cls}">{row(it)}{sub}</div>')
     return "".join(out)
 
@@ -86,8 +88,8 @@ def catalog():
     for sid, title, link, lead, items in CATS:
         t = e(title).replace("маникюр и", "маникюр<br>и")  # перенос строки — как в макете
         t = f'<a href="{link}">{t}</a>' if link else t
-        parts.append(f'''<section class="sx-cat" id="{sid}" data-sx-cat>
-  <div class="sx-cat__head wrap"><h2 class="sx-cat__title" data-reveal>{t}</h2><p class="sx-cat__lead">{e(lead)}</p></div>
+        parts.append(f'''<section class="sx-cat js-sx-cat" id="{sid}">
+  <div class="sx-cat__head wrap"><h2 class="sx-cat__title js-reveal">{t}</h2><p class="sx-cat__lead">{e(lead)}</p></div>
   <div class="sx-list wrap">{tree(items)}</div>
 </section>''')
     return "\n".join(parts)
@@ -96,7 +98,7 @@ def catalog():
 def tools():
     filters = "".join(f'<a class="sx-filter" href="#{sid}"><span>{e(title)}</span></a>' for sid, title, *_ in CATS)
     return f'''<div class="sx-tools">
-  <div class="wrap"><label class="sx-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="7" r="6.5" fill="none" stroke="currentColor"/><path d="m12 12 5.5 5.5" stroke="currentColor"/></svg><input type="search" placeholder="Поиск по услугам" aria-label="Поиск по услугам" data-sx-search></label></div>
+  <div class="wrap"><label class="sx-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="7" r="6.5" fill="none" stroke="currentColor"/><path d="m12 12 5.5 5.5" stroke="currentColor"/></svg><input class="js-sx-search" type="search" placeholder="Поиск по услугам" aria-label="Поиск по услугам"></label></div>
   <nav class="sx-filters track" aria-label="Направления">{filters}</nav>
 </div>'''
 

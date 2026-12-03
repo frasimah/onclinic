@@ -63,26 +63,38 @@ def hero():
   {S.crumbs([("о клинике", "#"), ("наши клиники", R["kliniki"]), ("на таганской", None)])}
   <div class="pl-hero__grid pl-hero__grid--single">
     <div class="pl-hero__text">
-      <h1 class="h1 pl-hero__title" data-reveal>ОН КЛИНИК на Таганской</h1>
+      <h1 class="h1 pl-hero__title js-reveal">ОН КЛИНИК на Таганской</h1>
     </div>
-    <div class="pl-hero__photo" data-reveal="fade">{P.img(SLUG, "hero.webp", "ОН Клиник на Таганской", 1500, 1000, lazy=False)}</div>
+    <div class="pl-hero__photo js-reveal js-reveal--fade">{P.img(SLUG, "hero.webp", "ОН Клиник на Таганской", 1500, 1000, lazy=False)}</div>
   </div>
 </section>'''
 
 
 def route():
-    tabs = (f'<button class="pl-route__tab is-on" type="button" role="tab" aria-selected="true">На метро</button>'
-            + "".join(f'<button class="pl-route__tab" type="button" role="tab" aria-selected="false" disabled>{t}</button>' for t in ("Пешком от метро", "На автомобиле")))
-    return f'''<section class="sec-line pl-route">
+    routes = [
+        ("На метро", ROUTE),
+        ("Пешком от метро", "Выход со станции «Таганская» (Кольцевая или Таганско-Краснопресненская линия) на улицу Большие Каменщики и Воронцовскую улицу — далее 4 минуты пешком вдоль Воронцовской до дома 8, стр. 6 и корпуса 11/14."),
+        ("На автомобиле", "Заезд с Воронцовской улицы или Товарищеского переулка (рядом с Таганской площадью). Для пациентов клиники доступна городская парковка вдоль улицы."),
+    ]
+    tabs = "".join(
+        f'<button class="pl-route__tab js-tab-btn{" is-on" if i == 0 else ""}" type="button" role="tab" id="route-tab-{i}" '
+        f'aria-selected="{"true" if i == 0 else "false"}" aria-controls="route-panel-{i}">{t}</button>'
+        for i, (t, _) in enumerate(routes)
+    )
+    panels = "".join(
+        f'<div class="pl-route__text js-tab-panel" role="tabpanel" id="route-panel-{i}" aria-labelledby="route-tab-{i}"{"" if i == 0 else " hidden"}><p class="bl">{e(txt)}</p></div>'
+        for i, (_, txt) in enumerate(routes)
+    )
+    return f'''<section class="sec-line pl-route js-tabs">
   {P.head("Как добраться")}
-  <div class="wrap"><div class="pl-route__map" data-reveal="fade">
+  <div class="wrap"><div class="pl-route__map js-reveal js-reveal--fade">
     {P.img(SLUG, "route-map.webp", "Схема проезда к ОН Клиник на Таганской", 2401, 827, mobile="route-map-m.webp")}
     <span class="pin pin--big is-on pl-route__pin" style="--x:50%;--y:50%;--mx:50%;--my:50%"><span class="pin__dot"></span></span>
     <a class="map__back is-on pl-route__back" href="{R['kliniki']}">←{NB}{NB}Все клиники</a>
   </div></div>
   <div class="wrap pl-route__body">
     <div class="pl-route__tabs" role="tablist">{tabs}</div>
-    <p class="bl pl-route__text">{e(ROUTE)}</p>
+    {panels}
   </div>
 </section>'''
 
@@ -96,7 +108,7 @@ def contacts():
     return f'''<section class="sec-line">
   {P.head("Адрес и контакты")}
   <dl class="pl-contacts wrap">{items}</dl>
-  <div class="wrap pl-contacts__cta"><a class="btn btn--primary" href="#zapis" data-reveal>Записаться в клинику</a></div>
+  <div class="wrap pl-contacts__cta"><a class="btn btn--primary js-reveal" href="#zapis">Записаться в клинику</a></div>
 </section>'''
 
 
@@ -106,29 +118,29 @@ def cards(items, cls, link=None):
         photo = P.img(SLUG, src, "", 856, 1220) if src else ""
         ph = "" if src else " pl-card__photo--ph"
         tag, attr = ("a", f' href="{link}"') if link else ("article", "")
-        out.append(f'''<{tag} class="pl-card"{attr} data-reveal style="--i:{i % 4}">
+        out.append(f'''<{tag} class="pl-card js-reveal"{attr} style="--i:{i % 4}">
       <div class="pl-card__photo{ph}">{photo}</div>
       <div class="pl-card__body"><h3 class="h4">{e(title)}</h3><p class="b muted">{e(text)}</p></div>
     </{tag}>''')
-    return f'<div class="pl-cards {cls}" data-track>{"".join(out)}</div>'
+    return f'<div class="pl-cards {cls} js-track">{"".join(out)}</div>'
 
 
 def facilities():
-    return f'''<section class="sec-line pl-nosnav" data-carousel>
+    return f'''<section class="sec-line pl-nosnav js-carousel">
   {P.head("Что есть в клинике", nav=True)}
   {cards(FACILITIES, "pl-fac")}
-  <div class="sec-btn wrap pl-btn"><a class="btn btn--secondary" href="#"><span class="pl-d">3D-ТУР ПО КЛИНИКЕ</span><span class="pl-m">3d-тур по клинике</span></a></div>
+  <div class="sec-btn wrap pl-btn"><a class="btn btn--secondary" href="#karta"><span class="pl-d">3D-ТУР ПО КЛИНИКЕ</span><span class="pl-m">3d-тур по клинике</span></a></div>
 </section>'''
 
 
 def doctors():
     html = B.doctors()
-    html = html.replace('<h2 class="h2" data-reveal>Врачи</h2>', '<h2 class="h2" data-reveal>Врачи клиники</h2>', 1)
-    return html.replace('class="sec-line" id="vrachi"', 'class="sec-line pl-docs" id="vrachi"', 1)
+    html = html.replace('<h2 class="h2 js-reveal">Врачи</h2>', '<h2 class="h2 js-reveal">Врачи клиники</h2>', 1)
+    return html.replace('class="sec-line js-carousel" id="vrachi"', 'class="sec-line pl-docs js-carousel" id="vrachi"', 1)
 
 
 def equipment():
-    return f'''<section class="sec-line pl-nosnav" data-carousel>
+    return f'''<section class="sec-line pl-nosnav js-carousel">
   {P.head("Оборудование клиники", nav=True)}
   {cards(EQUIPMENT, "pl-eqc", link=R["apparat"])}
 </section>'''
@@ -138,37 +150,37 @@ def awards():
     items = []
     for i, (src, fit, cap) in enumerate(AWARDS):
         pic = P.img(SLUG, src, "", cls="is-fit" if fit else "") if src else ""
-        items.append(f'''<figure class="pl-award" data-reveal style="--i:{i % 6}">
+        items.append(f'''<figure class="pl-award js-reveal" style="--i:{i % 6}">
       <div class="pl-award__img{"" if src else " pl-award__img--ph"}">{pic}</div>
       <figcaption class="b muted">{e(cap)}</figcaption>
     </figure>''')
-    return f'''<section class="sec-line pl-nosnav" data-carousel>
+    return f'''<section class="sec-line pl-nosnav js-carousel">
   {P.head("Награды", nav=True)}
-  <div class="pl-awards" data-track>{"".join(items)}</div>
-  <div class="sec-btn wrap pl-btn pl-btn--awards"><a class="btn btn--secondary" href="#">Все награды клиники</a></div>
+  <div class="pl-awards js-track">{"".join(items)}</div>
+  <div class="sec-btn wrap pl-btn pl-btn--awards"><a class="btn btn--secondary" href="{R['licenzii']}">Все награды клиники</a></div>
 </section>'''
 
 
 def gallery():
-    items = "".join(f'<div class="pl-gal__item" data-reveal="fade" style="--i:{i % 3}">{P.img(SLUG, f"gal{i + 1}.webp", "Фото ОН Клиник на Таганской", 1160, 774, mobile=f"gal{i + 1}-m.webp")}</div>' for i in range(6))
-    return f'''<section class="sec-line pl-nosnav" data-carousel>
+    items = "".join(f'<div class="pl-gal__item js-reveal js-reveal--fade" style="--i:{i % 3}">{P.img(SLUG, f"gal{i + 1}.webp", "Фото ОН Клиник на Таганской", 1160, 774, mobile=f"gal{i + 1}-m.webp")}</div>' for i in range(6))
+    return f'''<section class="sec-line pl-nosnav js-carousel">
   {P.head("Фотогалерея клиники", nav=True)}
-  <div class="pl-gal" data-track>{items}</div>
+  <div class="pl-gal js-track">{items}</div>
 </section>'''
 
 
 def licenses():
     html = B.licenses()
-    html = html.replace('<h2 class="h2" data-reveal>Лицензии</h2>', '<h2 class="h2" data-reveal>Лицензии и сертификаты</h2>', 1)
-    return html.replace('class="sec-line lics-wrap"', 'class="sec-line lics-wrap pl-lics"', 1)
+    html = html.replace('<h2 class="h2 js-reveal">Лицензии</h2>', '<h2 class="h2 js-reveal">Лицензии и сертификаты</h2>', 1)
+    return html.replace('class="sec-line lics-wrap js-carousel"', 'class="sec-line lics-wrap pl-lics js-carousel"', 1)
 
 
 def about():
     text = "".join(f"<p>{e(p)}</p>" for p in ABOUT)
     return f'''{RULE}
 <section class="pl-about wrap">
-  <h2 class="h2" data-reveal>О клинике<br>на Таганской</h2>
-  <div class="b pl-about__text" data-reveal style="--i:1">{text}</div>
+  <h2 class="h2 js-reveal">О клинике<br>на Таганской</h2>
+  <div class="b pl-about__text js-reveal" style="--i:1">{text}</div>
 </section>
 {RULE}'''
 
@@ -178,9 +190,9 @@ def admin():
       <div class="pl-adm__photo">{P.img(SLUG, src, name)}</div>
       <figcaption><h3 class="h4">{e(name)}</h3><p class="b muted">{e(role)}</p></figcaption>
     </figure>''' for src, name, role in ADMIN)
-    return f'''<section class="sec-line pl-admin" data-carousel>
+    return f'''<section class="sec-line pl-admin js-carousel">
   {P.head("Администрация клиники", nav=True)}
-  <div class="pl-adm" data-track>{items}</div>
+  <div class="pl-adm js-track">{items}</div>
 </section>'''
 
 

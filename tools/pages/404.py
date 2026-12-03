@@ -17,9 +17,9 @@ def lost():
     # поиска на сайте нет: форма никуда не уходит (js/info.js — preventDefault)
     return f'''<section class="nf wrap">
   <p class="nf__code" aria-hidden="true">404</p>
-  <h1 class="info-h2 nf__title" data-reveal>Кажется, мы потеряли эту страницу</h1>
-  <p class="bl nf__text" data-reveal style="--i:1">{e(TEXT)}</p>
-  <form class="nf-search" role="search" action="#" data-search data-reveal style="--i:2">
+  <h1 class="info-h2 nf__title js-reveal">Кажется, мы потеряли эту страницу</h1>
+  <p class="bl nf__text js-reveal" style="--i:1">{e(TEXT)}</p>
+  <form class="nf-search js-search js-reveal" role="search" action="#" style="--i:2">
     <label class="nf-search__field"><input type="search" name="q" placeholder=" " aria-label="Поиск по сайту" autocomplete="off"><span class="nf-search__ph" aria-hidden="true">{e(PLACEHOLDER)}</span></label>
     <button class="btn btn--primary nf-search__btn" type="submit">Найти</button>
   </form>
@@ -32,7 +32,7 @@ def go():
     return f'''<section class="sec-line nf-go">
   <div class="wrap">
     <h2 class="nf-go__lbl">Куда можно перейти</h2>
-    <ul class="nf-go__list" data-reveal>{items}</ul>
+    <ul class="nf-go__list js-reveal">{items}</ul>
     <a class="btn btn--secondary nf-go__all" href="{R['uslugi']}">Все услуги клиники</a>
   </div>
 </section>'''

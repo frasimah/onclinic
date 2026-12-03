@@ -20,7 +20,8 @@ TOC = [("problemy", "Какие проблемы решает"), ("napravleniya"
        ("kosmetologi", "Наши косметологи"), ("keisy", "Кейсы"), ("faq", "Вопрос-ответ")]
 
 PROMOS = [("promo1", "Приём косметолога", "<b>бесплатно</b> для первичных пациентов"),
-          ("promo2", "Биоревитализация и мезотерапия", "<b>со скидкой 20%</b>")]
+          ("promo2", "Биоревитализация и мезотерапия", "<b>со скидкой 20%</b>"),
+          ("promo1", "Аппаратное омоложение HELEO4", "<b>от 7 480 ₽</b> за сеанс")]
 
 LEAD = "Возможности современной косметологии практически безграничны"
 PARAS = ["Без операций и опасной травматизации кожи специалисты решают самые сложные задачи по омоложению и коррекции внешности. Вы сможете выглядеть привлекательно в любом возрасте. К вашим услугам последние достижения в области эстетической медицины, наиболее эффективные антивозрастные методики и технологии преображения внешности. Косметологические процедуры подбираются под тип кожи каждого пациента с учётом возраста, пожеланий и состояния здоровья."]
@@ -55,28 +56,28 @@ def problems():
       <div class="sx-prob__text"><h3 class="h4">{e(t)}</h3><p class="b muted">{e(d)}</p></div>
       <a class="btn btn--secondary sx-more" href="#">Подробнее</a>
     </article>''' for i, (t, d) in enumerate(PROBLEMS))
-    return f'''<section class="sec-line sx-sec" id="problemy" data-spy data-carousel>{head("Какие проблемы решает косметология", nav="1/1")}
-  <div class="track sx-probs" data-track>{cards}</div>
+    return f'''<section class="sec-line sx-sec js-spy js-carousel" id="problemy">{head("Какие проблемы решает косметология", nav="1/1")}
+  <div class="track sx-probs js-track">{cards}</div>
 </section>'''
 
 
 def dirs():
-    cards = "".join(f'''<article class="sx-kd" data-reveal style="--i:{i % 5}">
+    cards = "".join(f'''<article class="sx-kd js-reveal" style="--i:{i % 5}">
       <div class="sx-kd__photo"><img src="{IMG}/dir{i + 1}.webp" alt="" loading="lazy" width="336" height="480"></div>
       <div class="sx-kd__body"><h3 class="h4">{e(t)}</h3><a class="btn btn--secondary sx-more" href="{by_label(t, R["uslugi"])}">Смотреть услуги</a></div>
     </article>''' for i, t in enumerate(DIRS))
-    return f'''<section class="sec-line sx-sec" id="napravleniya" data-spy>{head("Направления", "Десять направлений косметологии ОН КЛИНИК.")}
+    return f'''<section class="sec-line sx-sec js-spy" id="napravleniya">{head("Направления", "Десять направлений косметологии ОН КЛИНИК.")}
   <div class="sx-kds track">{cards}</div>
 </section>'''
 
 
 def equipment():
-    cards = "".join(f'''<a class="sx-eq" href="{R["apparat"]}" data-reveal style="--i:{i}">
+    cards = "".join(f'''<a class="sx-eq js-reveal" href="{R["apparat"]}" style="--i:{i}">
       <span class="sx-eq__photo"><img class="{"is-fit" if fit else ""}" src="{IMG}/{img}.webp" alt="" loading="lazy" width="580" height="400"></span>
       <span class="sx-eq__body"><span class="h4">{e(t)}</span><span class="bl">{e(d)}</span></span>
     </a>''' for i, (img, fit, t, d) in enumerate(EQUIPMENT))
     lead = "Лазерные и радиоволновые системы последнего поколения, аппараты для реабилитации и восстановления кожи."
-    return f'''<section class="sec-line sx-sec" id="oborudovanie" data-spy>{head("Оборудование", lead)}
+    return f'''<section class="sec-line sx-sec js-spy" id="oborudovanie">{head("Оборудование", lead)}
   <div class="sx-eqs track">{cards}</div>
 </section>'''
 
@@ -102,7 +103,8 @@ def build():
         X.island(TOC),
     ])
     html = S.page("Косметология — ОН КЛИНИК", content, css=X.CSS, inner=False, main_class="page--sx page--kosm",
-                  desc="Тестовая страница раздела ОН КЛИНИК: косметология.", preload=f"{IMG}/hero.webp")
+                  desc="Тестовая страница раздела ОН КЛИНИК: косметология.",
+                  preload=(f"{IMG}/hero-1440.webp 1440w, {IMG}/hero.webp 1536w", "100vw"))
     return f"{SLUG}.html", html
 
 

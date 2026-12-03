@@ -32,8 +32,8 @@ AWARDS = [
 
 
 def docs():
-    cards = "".join(f'''<article class="lc-doc" data-reveal style="--i:{i % 5}">
-      <button class="lc-scan" type="button" data-zoom="{src}" aria-label="Увеличить: {e(t)}"><img src="{src}" alt="{e(t)}" loading="lazy" width="624" height="884"></button>
+    cards = "".join(f'''<article class="lc-doc js-reveal" style="--i:{i % 5}">
+      <button class="lc-scan js-zoom" type="button" data-zoom="{src}" aria-label="Увеличить: {e(t)}"><img src="{src}" alt="{e(t)}" loading="lazy" width="624" height="884"></button>
       <h2 class="b lc-doc__title">{e(t)}</h2>
       <a class="btn btn--secondary lc-doc__dl" href="#"><span class="info-d">Скачать PDF</span><span class="info-m">Скачать pdf</span></a>
     </article>''' for i, (t, src) in enumerate(DOCS))
@@ -41,11 +41,11 @@ def docs():
   <div class="lc-grid">{cards}</div>
   <p class="bl muted lc-note">{e(NOTE)}</p>
 </section>
-<div class="lightbox" data-lightbox aria-hidden="true"><img alt="Лицензия"><button class="lightbox__close" type="button" aria-label="Закрыть">×</button></div>'''
+<div class="lightbox js-lightbox" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Лицензия"><button class="lightbox__close" type="button" aria-label="Закрыть">×</button></div>'''
 
 
 def awards():
-    items = "".join(f'<li data-reveal style="--i:{i % 2}"><span class="info-cap">{e(y)}</span><h3 class="h4">{e(t)}</h3><p class="bl muted">{e(d)}</p></li>'
+    items = "".join(f'<li class="js-reveal" style="--i:{i % 2}"><span class="info-cap">{e(y)}</span><h3 class="h4">{e(t)}</h3><p class="bl muted">{e(d)}</p></li>'
                     for i, (y, t, d) in enumerate(AWARDS))
     return f'''<section class="sec-line lc-aw-sec">{shead("Награды и премии", 100, 40)}
   <div class="wrap"><ul class="lc-aw">{items}</ul></div>

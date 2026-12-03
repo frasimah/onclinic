@@ -27,19 +27,19 @@ ALERT = ('<svg class="knotice__ico" viewBox="0 0 28 28" aria-hidden="true"><circ
 
 def filters():
     opts = "".join(f'<option value="{i + 1}">{e(t)}</option>' for i, t in enumerate(TAGS))
-    tags = "".join(f'<li><button class="ktag" type="button" data-ktag="{i + 1}" aria-pressed="false"># {e(t)}</button></li>' for i, t in enumerate(TAGS))
-    return f'''<div class="kfilter wrap" data-kfilter>
+    tags = "".join(f'<li><button class="ktag js-ktag" type="button" data-ktag="{i + 1}" aria-pressed="false"># {e(t)}</button></li>' for i, t in enumerate(TAGS))
+    return f'''<div class="kfilter wrap js-kfilter">
   <label class="b kfilter__label" for="kdir">Направление услуги</label>
-  <div class="kselect"><select id="kdir" class="b" data-kselect><option value="">Все</option>{opts}</select>{CARET}</div>
+  <div class="kselect"><select id="kdir" class="b js-kselect"><option value="">Все</option>{opts}</select>{CARET}</div>
 </div>
 <div class="wrap"><hr class="krule"></div>
-<ul class="ktags track wrap" data-ktags>{tags}<li><span class="ktag ktag--more">+10</span></li></ul>'''
+<ul class="ktags track wrap js-ktags">{tags}<li><span class="ktag ktag--more">+10</span></li></ul>'''
 
 
 def grid():
     cards = "".join(C.card(k, i, extra=("is-extra is-extra-t" if i == 8 else "is-extra" if i >= 3 else "")) for i, k in enumerate(ORDER))
-    return f'''<section class="kgrid wrap" data-kgrid>{cards}</section>
-<div class="kmore wrap"><button class="btn btn--secondary" type="button" data-kmore>Показать ещё</button></div>
+    return f'''<section class="kgrid wrap js-kgrid"><h2 class="sr-only">Список кейсов</h2>{cards}</section>
+<div class="kmore wrap"><button class="btn btn--secondary js-kmore" type="button">Показать ещё</button></div>
 <div class="knotice-wrap wrap"><p class="knotice">{ALERT}<span>{e(NOTICE)}</span></p></div>'''
 
 

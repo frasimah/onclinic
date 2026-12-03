@@ -23,7 +23,7 @@ KNOB = ('<svg viewBox="0 0 54 54" aria-hidden="true">'
 PILL = ('<svg viewBox="0 0 38 64" aria-hidden="true"><path d="M14 26l-6 6 6 6M24 26l6 6-6 6" fill="none" stroke="#101010" '
         'stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
-CMP_ATTRS = ('data-compare tabindex="0" role="slider" aria-label="Сравнение: до и после" '
+CMP_ATTRS = ('tabindex="0" role="slider" aria-label="Сравнение: до и после" '
              'aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"')
 
 
@@ -32,10 +32,11 @@ def card(key, i=0, more=True, extra="", reveal=True):
     title, doc = CASES[key]
     first, last = doc.rsplit(" ", 1)
     btn = f'<a class="btn btn--secondary kcard__more" href="{R["keis"]}">Подробнее</a>' if more else ""
-    cls = f"kcard {extra}".strip()
-    rev = f' data-reveal style="--i:{i % 3}"' if reveal else ""
-    return f'''<article class="{cls}"{rev}>
-      <div class="cmp" {CMP_ATTRS}>
+    rev_cls = "js-reveal" if reveal else ""
+    cls = " ".join(x for x in ("kcard", extra, rev_cls) if x)
+    rev_style = f' style="--i:{i % 3}"' if reveal else ""
+    return f'''<article class="{cls}"{rev_style}>
+      <div class="cmp js-compare" {CMP_ATTRS}>
         <img src="{IMG}/{key}-after.webp" alt="После" loading="lazy" width="580" height="473">
         <img class="cmp__before" src="{IMG}/{key}-before.webp" alt="До" loading="lazy" width="580" height="473">
         <span class="cmp__knob">{KNOB}</span>
@@ -52,7 +53,7 @@ def compare(before, after, w, h, note=None, eager=False):
     """Шторка «до/после» страницы кейса: метки «До»/«После», белая ручка, стеклянная плашка с подписью."""
     load = "" if eager else ' loading="lazy"'
     note_html = f'<span class="kcmp__note">{e(note)}</span>' if note else ""
-    return f'''<div class="cmp kcmp" {CMP_ATTRS}>
+    return f'''<div class="cmp kcmp js-compare" {CMP_ATTRS}>
         <img src="{after}" alt="После"{load} width="{w}" height="{h}">
         <img class="cmp__before" src="{before}" alt="До"{load} width="{w}" height="{h}">
         <span class="cmp__line"></span><span class="cmp__knob">{PILL}</span>

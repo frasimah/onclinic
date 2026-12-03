@@ -15,7 +15,7 @@ e = B.e
 
 def shead(title, pt=100, pb=50):
     """Заголовок раздела внутри страницы (40/46 → 30/34). pt/pb — отступы сверху/снизу на 1920, на 390 — 40/24."""
-    return f'<div class="info-shead wrap" style="--pt:{pt};--pb:{pb}"><h2 class="info-h2" data-reveal>{e(title)}</h2></div>'
+    return f'<div class="info-shead wrap" style="--pt:{pt};--pb:{pb}"><h2 class="info-h2 js-reveal">{e(title)}</h2></div>'
 
 
 def write(build):

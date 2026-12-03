@@ -29,16 +29,16 @@ def hero():
   {S.crumbs([("оборудование", None)])}
   <div class="pl-ohero__grid">
     <div class="pl-ohero__text">
-      <h1 class="h1" data-reveal>Оборудование</h1>
-      <p class="pl-ohero__lead" data-reveal style="--i:1">{e(LEAD)}</p>
+      <h1 class="h1 js-reveal">Оборудование</h1>
+      <p class="pl-ohero__lead js-reveal" style="--i:1">{e(LEAD)}</p>
     </div>
-    <div class="pl-ohero__photo" data-reveal="fade">{P.img(SLUG, "hero.webp", "Пациентка в кислородной камере", 800, 540, lazy=False)}</div>
+    <div class="pl-ohero__photo js-reveal js-reveal--fade">{P.img(SLUG, "hero.webp", "Пациентка в кислородной камере", 800, 540, lazy=False)}</div>
   </div>
 </section>'''
 
 
 def items():
-    rows = "".join(f'''<article class="pl-eq" data-reveal>
+    rows = "".join(f'''<article class="pl-eq js-reveal">
       <a class="pl-eq__photo" href="{R['apparat']}" tabindex="-1" aria-hidden="true">{P.img(SLUG, src, title, w, h)}</a>
       <div class="pl-eq__text">
         <h2 class="pl-eq__title"><a href="{R['apparat']}">{e(title)}</a></h2>

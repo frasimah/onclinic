@@ -8,14 +8,14 @@
 from build import CITIES, NB, e, header, footer
 from routes import R, href  # noqa: F401 — реэкспорт для страниц
 
-HEAD_FONTS = '''<link rel="preload" href="/assets/fonts/onest-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/assets/fonts/tenor-sans-400.ttf" as="font" type="font/ttf" crossorigin>'''
+HEAD_FONTS = '''<link rel="preload" href="/assets/fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/tenor-sans-400.woff2" as="font" type="font/woff2" crossorigin>'''
 
 
 # плашка cookie: текст дословно из макета «cookies»; показывается до первого закрытия (app.js)
-COOKIE = '''<div class="cookie" data-cookie hidden>
+COOKIE = '''<div class="cookie js-cookie" hidden>
   <p>Пользуясь сайтом onclinic.ru, вы\u00a0<a href="#">соглашаетесь</a>\u00a0с\u00a0тем, что мы\u00a0используем cookie</p>
-  <button class="cookie__close" type="button" aria-label="Закрыть" data-cookie-close><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="#101010" stroke-width="1.3"/></svg></button>
+  <button class="cookie__close js-cookie-close" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13" stroke="#101010" stroke-width="1.3"/></svg></button>
 </div>'''
 
 
@@ -25,31 +25,37 @@ CHECK = '<svg class="city-opt__check" viewBox="0 0 24 24" aria-hidden="true"><pa
 
 # окно записи: оболочка — модальное окно из UI-кита (3.8, как «Оставить отзыв»), содержимое — форма блока записи
 # «Записаться на консультацию» дословно; открывается всеми ссылками на форму записи (#zapis), см. app.js
-ZMODAL = f'''<div class="rmodal" id="zmodal" data-zmodal aria-hidden="true">
-  <div class="rmodal__shade" data-modal-close></div>
+ZMODAL = f'''<div class="rmodal js-zmodal" id="zmodal" aria-hidden="true">
+  <div class="rmodal__shade js-modal-close"></div>
   <div class="rmodal__box" role="dialog" aria-modal="true" aria-labelledby="zmodal-title" tabindex="-1">
-    <button class="rmodal__close" type="button" data-modal-close aria-label="Закрыть">{CROSS}</button>
+    <button class="rmodal__close js-modal-close" type="button" aria-label="Закрыть">{CROSS}</button>
     <div class="cta__head"><h2 class="h2" id="zmodal-title">Записаться на консультацию</h2><p class="bl">Запишитесь на бесплатную консультацию — администратор свяжется с{NB}вами</p></div>
-    <form class="rmodal__form" data-form novalidate>
+    <form class="rmodal__form js-form" novalidate>
       <div class="rmodal__fields">
         <label class="rfield"><input name="name" type="text" placeholder="Имя*" autocomplete="name" aria-label="Имя" required></label>
-        <label class="rfield"><input name="phone" type="tel" placeholder="Телефон*" autocomplete="tel" inputmode="tel" aria-label="Телефон" required data-phone></label>
+        <label class="rfield"><input class="js-phone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" autocomplete="tel" inputmode="tel" aria-label="Телефон" required></label>
         <label class="rfield"><input name="email" type="email" placeholder="Email*" autocomplete="email" aria-label="Email" required></label>
-        <p class="rmodal__consent">Нажимая кнопку «Записаться», вы даете согласие на обработку персональных данных</p>
       </div>
+      <label class="consent-check rmodal__consent">
+        <input class="js-consent" type="checkbox" name="consent" required>
+        <span>Я даю согласие на{NB}<a href="/pacientam">обработку персональных данных</a></span>
+      </label>
       <button class="btn btn--primary zmodal__send" type="submit">Записаться</button>
-      <p class="b form-note" data-note aria-live="polite"></p>
+      <div class="form-note-wrap" aria-live="polite">
+        <p class="b form-note form-note--ok js-form-ok" hidden>Заявка отправлена! Администратор свяжется с вами в ближайшее время.</p>
+        <p class="b form-note form-note--err js-form-err" hidden>Проверьте обязательные поля, телефон и согласие на обработку персональных данных.</p>
+      </div>
     </form>
   </div>
 </div>'''
 
 # окно выбора города — макет «Выбор региона — 1920 / 390» (Ready concept); выбор подставляется в строку города (app.js)
-CMODAL = f'''<div class="rmodal" id="cmodal" data-cmodal aria-hidden="true">
-  <div class="rmodal__shade" data-modal-close></div>
+CMODAL = f'''<div class="rmodal js-cmodal" id="cmodal" aria-hidden="true">
+  <div class="rmodal__shade js-modal-close"></div>
   <div class="rmodal__box rmodal__box--city" role="dialog" aria-modal="true" aria-labelledby="cmodal-title" tabindex="-1">
-    <button class="rmodal__close" type="button" data-modal-close aria-label="Закрыть">{CLOSE_KIT}</button>
+    <button class="rmodal__close js-modal-close" type="button" aria-label="Закрыть">{CLOSE_KIT}</button>
     <h2 class="h2" id="cmodal-title">Выберите город</h2>
-    <div class="city-list">{"".join(f'<button class="city-opt" type="button" data-city-pick="{c}"{' aria-current="true"' if i == 0 else ""}><span class="city-opt__text"><span class="h4">г.{NB}{c}</span><span class="b city-opt__sub">{e(t)}</span></span>{CHECK}</button>' for i, (c, t) in enumerate(CITIES))}</div>
+    <div class="city-list">{"".join(f'<button class="city-opt js-city-pick" type="button" data-city-pick="{c}"{' aria-current="true"' if i == 0 else ""}><span class="city-opt__text"><span class="h4">г.{NB}{c}</span><span class="b city-opt__sub">{e(t)}</span></span>{CHECK}</button>' for i, (c, t) in enumerate(CITIES))}</div>
   </div>
 </div>'''
 
@@ -58,7 +64,13 @@ def doc(title, body, *, css=(), desc="", preload=None, body_class="", js=()):
     if 'id="zapis"' not in body:  # формы записи на странице нет — ведём к форме на Главной
         body = body.replace('href="#zapis"', 'href="/#zapis"')
     links = "\n".join(f'<link rel="stylesheet" href="/{c.lstrip("/")}">' for c in ("styles.css", *css))
-    pre = f'\n<link rel="preload" href="/{preload.lstrip("/")}" as="image" media="(min-width: 768px)">' if preload else ""
+    if isinstance(preload, (tuple, list)):
+        srcset, sizes = preload
+        pre = f'\n<link rel="preload" as="image" imagesrcset="{e(srcset)}" imagesizes="{e(sizes)}" media="(min-width: 768px)">'
+    elif preload:
+        pre = f'\n<link rel="preload" href="/{preload.lstrip("/")}" as="image" media="(min-width: 768px)">'
+    else:
+        pre = ""
     scripts = "\n".join(f'<script src="/{j.lstrip("/")}" defer></script>' for j in ("app.js", *js))
     cls = f' class="{body_class}"' if body_class else ""
     return f'''<!doctype html>
@@ -70,6 +82,8 @@ def doc(title, body, *, css=(), desc="", preload=None, body_class="", js=()):
 <meta name="description" content="{e(desc or title)}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#C1B8AE">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 {HEAD_FONTS}{pre}
 {links}
 <script>document.documentElement.classList.add("js")</script>
@@ -96,7 +110,7 @@ def crumbs(trail):
     """trail: [("услуги", R["uslugi"]), ("пациентам", None)] — «главная» добавляется сама; пункт без ссылки — текстом, последний — текущая страница."""
     last = len(trail) - 1
     parts = ['<a href="/">главная</a>'] + [
-        f'<a href="{link}">{e(label)}</a>' if link else f'<span{" aria-current=page" if i == last else ""}>{e(label)}</span>'
+        f'<a href="{link}">{e(label)}</a>' if link else f'<span{" aria-current=\"page\"" if i == last else ""}>{e(label)}</span>'
         for i, (label, link) in enumerate(trail)]
     return f'<nav class="crumbs-in" aria-label="Хлебные крошки">{"".join(parts)}</nav>'
 
@@ -106,6 +120,6 @@ def phead(title, trail, lead=None, extra=""):
     lead_html = f'<p class="bl phead__lead">{e(lead)}</p>' if lead else ""
     return f'''<section class="phead wrap">
   {crumbs(trail)}
-  <h1 class="h1 phead__title" data-reveal>{e(title)}</h1>
+  <h1 class="h1 phead__title js-reveal">{e(title)}</h1>
   {lead_html}{extra}
 </section>'''

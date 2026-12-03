@@ -25,13 +25,13 @@ TEAM = [
 
 
 def photo():
-    return f'<div class="adm-photo" data-reveal="fade"><img src="{IMG}/hero.webp" alt="" width="885" height="597" fetchpriority="high"></div>'
+    return f'<div class="adm-photo js-reveal js-reveal--fade"><img src="{IMG}/hero.webp" alt="" width="885" height="597" fetchpriority="high"></div>'
 
 
 def boss():
     img, intro, name, role = BOSS
     return f'''<section class="adm-boss-sec wrap">
-  <article class="adm-boss" data-reveal>
+  <article class="adm-boss js-reveal">
     <div class="adm-boss__photo"><img src="{IMG}/{img}.webp" alt="{e(name)}" loading="lazy" width="386" height="464"></div>
     <div class="adm-boss__body">
       <div class="adm-boss__text">
@@ -45,7 +45,7 @@ def boss():
 
 
 def team():
-    cards = "".join(f'''<article class="pcard" data-reveal style="--i:{i % 2}">
+    cards = "".join(f'''<article class="pcard js-reveal" style="--i:{i % 2}">
       <div class="pcard__photo"><img src="{IMG}/{img}.webp" alt="{e(name)}" loading="lazy" width="300" height="360"></div>
       <div class="pcard__body">
         <div class="pcard__text"><h3 class="h4">{e(name)}</h3><p class="b">{e(role)}</p></div>

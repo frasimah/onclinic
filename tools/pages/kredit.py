@@ -25,18 +25,18 @@ STEPS = [
 
 
 def head():
-    photo = f'''<div class="kr-photo" data-reveal="fade"><img src="{IMG}/hero.webp" srcset="{IMG}/hero-900.webp 900w, {IMG}/hero.webp 1770w"
+    photo = f'''<div class="kr-photo js-reveal js-reveal--fade"><img src="{IMG}/hero.webp" srcset="{IMG}/hero-900.webp 900w, {IMG}/hero.webp 1770w"
     sizes="(max-width: 1023px) 100vw, 47vw" alt="Консультация по рассрочке" width="1770" height="1180" fetchpriority="high"></div>'''
     return f'<div class="kr-head">{S.phead("Кредит и рассрочка", [("пациентам", R["pacientam"]), ("кредит и рассрочка", None)], lead=LEAD, extra=photo)}</div>'
 
 
 def conditions():
-    items = "".join(f'<li data-reveal style="--i:{i % 2}"><p class="h3">{e(v)}</p><p class="bl muted">{e(t)}</p></li>' for i, (v, t) in enumerate(COND))
+    items = "".join(f'<li class="js-reveal" style="--i:{i % 2}"><p class="h3">{e(v)}</p><p class="bl muted">{e(t)}</p></li>' for i, (v, t) in enumerate(COND))
     return f'<section class="sec-line"><div class="wrap"><ul class="kr-cond">{items}</ul></div></section>'
 
 
 def steps():
-    items = "".join(f'''<li class="kr-step" data-reveal style="--i:{i}">
+    items = "".join(f'''<li class="kr-step js-reveal" style="--i:{i}">
       <span class="info-cap">{e(n)}</span><h3 class="h3">{e(t)}</h3><p class="bl muted">{e(d)}</p>
     </li>''' for i, (n, t, d) in enumerate(STEPS))
     return f'''<section class="sec-line">{shead("Как оформить", 108, 50)}

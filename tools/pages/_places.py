@@ -25,7 +25,7 @@ def img(slug, name, alt="", w=None, h=None, cls="", lazy=True, mobile=None):
 def head(title, nav=None, extra=""):
     """Заголовок секции кита: H2 + (необязательно) стрелки карусели."""
     n = snav(title) if nav else ""
-    return f'<div class="sec-head wrap"><h2 class="h2" data-reveal>{title}</h2>{n}{extra}</div>'
+    return f'<div class="sec-head wrap"><h2 class="h2 js-reveal">{title}</h2>{n}{extra}</div>'
 
 
 def br(text):

@@ -36,7 +36,7 @@ def clinic(i, key, title, metro, addr, hours, phones, spec):
     rows = [("Адрес", e(addr)), ("Часы работы", e(hours)), ("Ежедневно с 9:00 до 21:00", "<br>".join(P.phone(p) for p in phones)),
             ("Специализация", e(spec))]
     dl = "".join(f"<div><dt>{e(t)}</dt><dd>{v}</dd></div>" for t, v in rows)
-    return f'''<article class="pl-clinic" data-clinic="{key}" data-reveal>
+    return f'''<article class="pl-clinic js-clinic js-reveal" data-clinic="{key}">
       <a class="pl-clinic__photo" href="{R['klinika']}" tabindex="-1" aria-hidden="true">{P.img(SLUG, f"{key}.webp", title, 1500, 1000)}</a>
       <div class="pl-clinic__card">
         <div class="pl-clinic__info">
@@ -46,51 +46,49 @@ def clinic(i, key, title, metro, addr, hours, phones, spec):
         <div class="pl-clinic__btns">
           <a class="btn btn--primary" href="#zapis"><span class="pl-d">Записаться в этот филиал</span><span class="pl-m">Записаться</span></a>
           <a class="btn btn--secondary" href="{R['klinika']}">О клинике</a>
-          <a class="pl-clinic__map" href="#karta" data-tab="{key}" aria-label="{e(title)} на карте">{MAP_ICO}</a>
+          <a class="pl-clinic__map js-tab" href="#karta" data-tab="{key}" aria-label="{e(title)} на карте">{MAP_ICO}</a>
         </div>
       </div>
     </article>'''
 
 
 def kmap():
-    """Карта клиник: те же картинки и классы, что у B.addresses(); вкладки — над списком (data-map-root на всю секцию)."""
+    """Карта клиник: единая карточка .mcard на филиал (общая с B.addresses() модель stage)."""
     C = B.CLINICS
     imgs = "".join(
-        f'<img class="map__img map__img--d{" is-on" if k == "all" else ""}" data-map="{k}" src="/assets/img/map-{k}.webp" alt="" loading="lazy">'
-        f'<img class="map__img map__img--m{" is-on" if k == "all" else ""}" data-map="{k}" src="/assets/img/map-m-{k}.webp" alt="" loading="lazy">'
+        f'<img class="map__img map__img--d{" is-on" if k == "all" else ""} js-map" data-map="{k}" src="/assets/img/map-{k}.webp" alt="" loading="lazy">'
+        f'<img class="map__img map__img--m{" is-on" if k == "all" else ""} js-map" data-map="{k}" src="/assets/img/map-m-{k}.webp" alt="" loading="lazy">'
         for k in ["all"] + B.TAB_ORDER)
     pins = []
     for i, k in enumerate(["arb", "cvet", "park", "tag"]):
         c = C[k]
         big = " pin--big" if c.get("big") else ""
-        pins.append(f'<button class="pin is-on{big}" type="button" data-pin="{k}" data-view="all" style="--x:{c["d"][0]}%;--y:{c["d"][1]}%;--mx:{c["m"][0]}%;--my:{c["m"][1]}%;--i:{i}"><span class="pin__dot"></span><span class="pin__label">{e(c["label"])}</span></button>')
+        pins.append(f'<button class="pin is-on{big} js-pin" type="button" data-pin="{k}" data-view="all" style="--x:{c["d"][0]}%;--y:{c["d"][1]}%;--mx:{c["m"][0]}%;--my:{c["m"][1]}%;--i:{i}"><span class="pin__dot"></span><span class="pin__label">{e(c["label"])}</span></button>')
     for k in B.TAB_ORDER:
         pins.append(f'<span class="pin pin--big" data-view="{k}" style="--x:50%;--y:50%;--mx:50%;--my:50%"><span class="pin__dot"></span></span>')
-
-    def card(k, view, x, y, on=""):
+    cards = []
+    for k in B.TAB_ORDER:
         c = C[k]
-        return f'''<div class="mcard mcard--full{on}" data-view="{view}" style="--x:{x};--y:{y};--w:320px">
+        on = " is-on" if k == "tag" else ""
+        cards.append(f'''<div class="mcard{on} js-mcard" data-clinic="{k}" style="--x:52.22%;--y:37.3%;--w:320px">
       <a class="mcard__title" href="{R['klinika']}">{e(c["title"])}</a>
       <p class="mcard__row muted">{e(c["metro"])}</p><p class="mcard__row">{e(c["addr"])}</p><p class="mcard__row">{e(c["hours"])}</p>
-      <a class="btn btn--primary btn--sm" href="#zapis">Записаться в этот филиал</a></div>'''
-    t = C["tag"]
-    cards = [card("tag", "all", "62.89%", "60.12%", " is-on"),
-             f'''<div class="mcard mcard--mini is-on" data-view="all" style="--mx:23.43%;--my:26.47%">
-      <div class="mini"><img src="/assets/img/clinic-tag.webp" alt="" loading="lazy"><div><a class="mcard__title" href="{R['klinika']}">{e(t["title"])}</a><p class="mcard__row">{e(t["hours"])}</p></div></div>
-      <a class="btn btn--primary btn--sm" href="#zapis">Записаться</a></div>''']
-    cards += [card(k, k, "52.22%", "37.3%") for k in B.TAB_ORDER]
-    return f'''<div class="wrap pl-kl__map" id="karta"><div class="map" data-reveal="fade">{imgs}{"".join(pins)}{"".join(cards)}<button class="map__back" type="button" data-tab="all">←{NB}{NB}Все клиники</button></div></div>'''
+      <a class="btn btn--primary btn--sm" href="#zapis">Записаться в этот филиал</a></div>''')
+    return f'''<div class="wrap pl-kl__map" id="karta"><div class="addr__stage js-map-stage is-all">
+  <div class="map js-reveal js-reveal--fade">{imgs}{"".join(pins)}<button class="map__back js-map-back" type="button" data-tab="all">←{NB}{NB}Все клиники</button></div>
+  {"".join(cards)}
+</div></div>'''
 
 
 def build():
-    tabs = ['<button class="tab is-on" type="button" data-tab="all">Все клиники</button>'] + [
-        f'<button class="tab" type="button" data-tab="{k}">{e(B.CLINICS[k]["tab"])}</button>' for k in B.TAB_ORDER]
+    tabs = ['<button class="tab is-on js-tab" type="button" data-tab="all">Все клиники</button>'] + [
+        f'<button class="tab js-tab" type="button" data-tab="{k}">{e(B.CLINICS[k]["tab"])}</button>' for k in B.TAB_ORDER]
     head = S.phead("Наши клиники", [("о клинике", "#"), ("наши клиники", None)], lead=LEAD).replace(
         'class="phead wrap"', 'class="phead wrap pl-phead"', 1)
     content = f'''{head}
-<section class="pl-kl" data-map-root>
+<section class="pl-kl js-map-root">
   <div class="wrap pl-kl__tabs"><div class="tabs"><span class="tabs__city">г.{NB}Москва</span><div class="tabs__list" role="tablist">{"".join(tabs)}</div></div></div>
-  <div class="pl-kl__list" data-clinics>{"".join(clinic(i, *c) for i, c in enumerate(CLINICS))}</div>
+  <div class="pl-kl__list js-clinics">{"".join(clinic(i, *c) for i, c in enumerate(CLINICS))}</div>
   {kmap()}
 </section>'''
     return f"{SLUG}.html", S.page("Наши клиники — ОН КЛИНИК", content, css=P.CSS, js=["js/places.js"], main_class="pl")

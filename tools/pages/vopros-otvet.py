@@ -31,7 +31,7 @@ def item(i, q, who, answer):
     ico = '<span class="qa-ico" aria-hidden="true"></span>'
     if not answer:
         return f'''<li class="qa-item"><div class="qa-q"><h2 class="h4 qa-q__t">{e(q)}</h2>{ico}</div><p class="b qa-who">{e(who)}</p></li>'''
-    return f'''<li class="qa-item is-open" data-qa>
+    return f'''<li class="qa-item is-open js-qa">
       <h2 class="qa-h"><button class="qa-q" type="button" aria-expanded="true" aria-controls="qa-{i}"><span class="h4 qa-q__t">{e(q)}</span>{ico}</button></h2>
       <p class="b qa-who">{e(who)}</p>
       <div class="qa-a" id="qa-{i}" role="region"><div><div class="qa-box">

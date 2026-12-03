@@ -76,13 +76,13 @@ def head():
       <div class="dr-top">
         <div class="dr-top__head">
           <span class="doc__exp"><img src="/assets/icons/trophy.svg" alt="" width="20" height="20">{e(EXP)}</span>
-          <h1 class="h1" data-reveal>{e(NAME)}</h1>
+          <h1 class="h1 js-reveal">{e(NAME)}</h1>
           <p class="b muted">{e(ROLE)}</p>
         </div>
         <a class="btn btn--secondary dr-rev" href="{R['otzyvy']}">{e(REVIEWS)} {ARR}</a>
         <p class="dr-metro"><span class="dr-metro__lbl">Ведёт приём:</span><i class="dr-metro__dot" aria-hidden="true"></i>м.{NB}Арбатская</p>
       </div>
-      <blockquote class="dr-quote" data-reveal><img src="{ICO}/quote.svg" alt="" width="50" height="40"><p class="h3">{e(QUOTE)}</p></blockquote>
+      <blockquote class="dr-quote js-reveal"><img src="{ICO}/quote.svg" alt="" width="50" height="40"><p class="h3">{e(QUOTE)}</p></blockquote>
       <div class="dr-spec"><h2 class="h4">Специализация</h2><div class="dr-spec__list">{spec}</div></div>
       <div class="dr-awards track">{awards}</div>
     </div>
@@ -92,11 +92,11 @@ def head():
 
 def about():
     text = "".join(f"<p>{e(p)}</p>" for p in ABOUT)
-    blocks = [f'<div class="dr-block dr-block--wide" data-reveal><h2 class="h3">О враче</h2><div class="b dr-text">{text}</div></div>']
+    blocks = [f'<div class="dr-block dr-block--wide js-reveal"><h2 class="h3">О враче</h2><div class="b dr-text">{text}</div></div>']
     for i, (title, items) in enumerate(BLOCKS):
         t = "<br>".join(e(x) for x in title.split("\n"))
         li = "".join(f"<li>{e(x)}</li>" for x in items)
-        blocks.append(f'<div class="dr-block" data-reveal style="--i:{i % 2}"><h2 class="h3">{t}</h2><ul class="b dr-list">{li}</ul></div>')
+        blocks.append(f'<div class="dr-block js-reveal" style="--i:{i % 2}"><h2 class="h3">{t}</h2><ul class="b dr-list">{li}</ul></div>')
     return f'<section class="dr-about wrap">{"".join(blocks)}</section>'
 
 
@@ -105,9 +105,9 @@ def prices():
     for name, price, old in PRICES:
         rows.append(f'''<li class="dr-price__row"><span class="bl dr-price__name">{e(name)}</span>
       <span class="dr-price__cost"><span class="h4">{price}</span><s class="dr-price__old">{old}</s></span>
-      <a class="btn btn--secondary dr-price__btn" href="#">Подробнее</a></li>''')
+      <a class="btn btn--secondary dr-price__btn" href="#zapis">Подробнее</a></li>''')
     return f'''<section class="sec-line dr-prices">
-  <div class="sec-head wrap"><h2 class="h2" data-reveal>Прайс-лист</h2></div>
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Прайс-лист</h2></div>
   <div class="wrap"><ul class="dr-price">{"".join(rows)}</ul></div>
 </section>'''
 
@@ -115,20 +115,20 @@ def prices():
 def videos():
     play = f'<span class="dr-vid__play"><img src="{ICO}/play.svg" alt="" width="19" height="20"></span>'
     cards = "".join(f'''<article class="dr-vid">
-      <a class="dr-vid__media" href="#" aria-label="Видео: {e(t)}"><img src="{IMG}/{img}.webp" alt="" loading="lazy" width="885" height="498">{play}</a>
+      <a class="dr-vid__media" href="{R['video']}" aria-label="Видео: {e(t)}"><img src="{IMG}/{img}.webp" alt="" loading="lazy" width="885" height="498">{play}</a>
       <div class="dr-vid__body"><h3 class="h4">{e(t)}</h3><a class="dr-vid__doc" href="{R['vrach']}"><span>Врач: {e(NAME)}</span>{ARR}</a></div>
     </article>''' for img, t in VIDEOS)
-    return f'''<section class="sec-line dr-vids-sec" data-carousel>
-  <div class="sec-head wrap"><h2 class="h2" data-reveal>Видео с участием врача</h2>{snav("Видео с участием врача")}</div>
-  <div class="track dr-vids" data-track>{cards}</div>
+    return f'''<section class="sec-line dr-vids-sec js-carousel">
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Видео с участием врача</h2>{snav("Видео с участием врача")}</div>
+  <div class="track dr-vids js-track">{cards}</div>
 </section>'''
 
 
 def diplomas():
     # блок «Лицензии» Главной под заголовком макета; кнопки «Все лицензии» в макете врача нет
-    html = B.licenses().replace('<h2 class="h2" data-reveal>Лицензии</h2>', '<h2 class="h2" data-reveal>Дипломы и сертификаты</h2>')
+    html = B.licenses().replace('<h2 class="h2 js-reveal">Лицензии</h2>', '<h2 class="h2 js-reveal">Дипломы и сертификаты</h2>')
     html = html.replace('aria-label="Лицензии:', 'aria-label="Дипломы и сертификаты:')
-    html = html.replace('class="sec-line lics-wrap"', 'class="sec-line lics-wrap lics-wrap--dipl"')
+    html = html.replace('class="sec-line lics-wrap js-carousel"', 'class="sec-line lics-wrap lics-wrap--dipl js-carousel"')
     return re.sub(r'\s*<div class="sec-btn wrap">.*?</div>', "", html, count=1, flags=re.S)
 
 

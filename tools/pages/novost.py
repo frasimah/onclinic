@@ -43,9 +43,9 @@ def head():
 
 
 def cover():
-    return f'''<figure class="nw-cover wrap" data-reveal="fade"><picture>
-  <source media="(max-width: 767px)" srcset="/assets/img/{SLUG}/cover-1200.webp">
-  <img src="/assets/img/{SLUG}/cover.webp" srcset="/assets/img/{SLUG}/cover-1200.webp 1200w, /assets/img/{SLUG}/cover.webp 2400w" sizes="(max-width: 1919px) 100vw, 1800px" alt="" width="1800" height="1013" fetchpriority="high">
+    return f'''<figure class="nw-cover wrap js-reveal js-reveal--fade"><picture>
+  <source media="(min-width: 768px)" srcset="/assets/img/{SLUG}/cover-1200.webp 1200w, /assets/img/{SLUG}/cover.webp 2400w" sizes="(max-width: 1919px) 100vw, 1800px">
+  <img src="/assets/img/{SLUG}/cover-1200.webp" alt="" width="1800" height="1013" fetchpriority="high">
 </picture></figure>'''
 
 
@@ -53,8 +53,8 @@ def article():
     text = "".join(f'<h2 class="h4">{e(h)}</h2><div class="bl nw-art__p">{N.paras(p)}</div>' for h, p in TEXT)
     rows = "".join(f'<div class="nw-terms__row"><dt>{e(k)}</dt><dd class="h4{" nw-red" if red else ""}">{e(v)}</dd></div>' for k, v, red in TERMS)
     return f'''<section class="nw-art wrap">
-  <div class="nw-art__text" data-reveal><p class="bl nw-art__lead">{e(LEAD)}</p>{text}</div>
-  <aside class="nw-terms" data-reveal style="--i:1">
+  <div class="nw-art__text js-reveal"><p class="bl nw-art__lead">{e(LEAD)}</p>{text}</div>
+  <aside class="nw-terms js-reveal" style="--i:1">
     <h2 class="h4">Условия</h2>
     <dl class="nw-terms__list">{rows}</dl>
     <a class="btn btn--primary nw-terms__btn" href="#zapis">Записаться по акции</a>
@@ -64,26 +64,26 @@ def article():
 
 
 def services():
-    rows = "".join(f'''<li class="nw-svc__row" data-reveal style="--i:{i}">
-      <span class="nw-svc__name">{e(n)}</span>{f'<span class="nw-svc__price">{e(p)}</span>' if p else ""}<a class="nw-svc__link" href="#">Подробнее</a>
-    </li>''' for i, (n, p) in enumerate(SERVICES))  # страниц этих услуг в макетах нет — «#»
+    rows = "".join(f'''<li class="nw-svc__row js-reveal" style="--i:{i}">
+      <span class="nw-svc__name">{e(n)}</span>{f'<span class="nw-svc__price">{e(p)}</span>' if p else ""}<a class="nw-svc__link" href="{R["plastika"]}">Подробнее</a>
+    </li>''' for i, (n, p) in enumerate(SERVICES))
     return f'''<section class="nw-svc sec-line">
-  <div class="wrap"><h2 class="h3" data-reveal>Услуги, на которые действует акция</h2><ul class="nw-svc__list">{rows}</ul></div>
+  <div class="wrap"><h2 class="h3 js-reveal">Услуги, на которые действует акция</h2><ul class="nw-svc__list">{rows}</ul></div>
 </section>'''
 
 
 def doctors():
-    arts = re.findall(r'<article class="doc".*?</article>', B.doctors(), re.S)
+    arts = re.findall(r'<article class="doc\b.*?</article>', B.doctors(), re.S)
     title = "Врачи, участвующие в акции"
-    return f'''<section class="sec-line nw-docs" data-carousel>
-  <div class="sec-head wrap"><h2 class="h2" data-reveal>{title}</h2><div class="docs-nav">{B.snav(title)}</div></div>
-  <div class="docs wrap" data-track>{arts[0]}{arts[5]}</div>
+    return f'''<section class="sec-line nw-docs js-carousel">
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">{title}</h2><div class="docs-nav">{B.snav(title)}</div></div>
+  <div class="docs wrap js-track">{arts[0]}{arts[5]}</div>
 </section>'''
 
 
 def where():
     return B.addresses().replace(">Адреса клиник</h2>", ">Где действует акция</h2>", 1).replace(
-        '<section class="addr sec-line"', '<section class="addr sec-line nw-where"', 1)
+        '<section class="addr sec-line js-map-root"', '<section class="addr sec-line nw-where js-map-root"', 1)
 
 
 def other():
@@ -96,16 +96,17 @@ def other():
         <a class="nw-oc__link" href="{R['novost']}">Подробнее</a>
       </div>
     </article>''' for img, t, lead in OTHER)
-    return f'''<section class="sec-line nw-other" data-carousel>
-  <div class="sec-head wrap"><h2 class="nw-other__h" data-reveal>Другие акции</h2>{N.snav("Другие акции")}</div>
-  <div class="nw-other__grid" data-track>{cards}</div>
+    return f'''<section class="sec-line nw-other js-carousel">
+  <div class="sec-head wrap"><h2 class="nw-other__h js-reveal">Другие акции</h2>{N.snav("Другие акции")}</div>
+  <div class="nw-other__grid js-track">{cards}</div>
 </section>'''
 
 
 def build():
     content = "\n".join([head(), cover(), article(), services(), doctors(), where(), other()])
     return f"{SLUG}.html", S.page("Грудь «под ключ» за 260 000 ₽ — ОН КЛИНИК", content, css=N.CSS, main_class="nw nw--novost",
-                                  desc="Акция ОН КЛИНИК: грудь «под ключ» за 260 000 ₽.", preload=f"assets/img/{SLUG}/cover.webp")
+                                  desc="Акция ОН КЛИНИК: грудь «под ключ» за 260 000 ₽.",
+                                  preload=(f"/assets/img/{SLUG}/cover-1200.webp 1200w, /assets/img/{SLUG}/cover.webp 2400w", "(max-width: 1919px) 100vw, 1800px"))
 
 
 if __name__ == "__main__":

@@ -18,7 +18,8 @@ TOC = [("napravleniya", "Направления"), ("operacii", "Популяр�
        ("pochemu", "Почему выбирают нас"), ("vrachi", "Врачи"), ("keisy", "Кейсы"), ("faq", "Вопрос-ответ")]
 
 PROMOS = [("promo1", "Все пластические операции*", "<b>со скидкой 50%</b>"),
-          ("promo2", "Азиатская блефаропластика", f"<b>от 64{NB}640 ₽</b> вместо 129{NB}280 ₽")]
+          ("promo2", "Азиатская блефаропластика", f"<b>от 64{NB}640 ₽</b> вместо 129{NB}280 ₽"),
+          ("promo1", "Консультация хирурга", "<b>бесплатно</b> + план операции")]
 
 LEAD = "Пластическую хирургию называют «медициной молодости и красоты»"
 PARAS = ["Современные технологии эстетической и анти-age терапии позволяют добиться максимального косметического эффекта при минимальном воздействии на организм. В медицинском центре ОН КЛИНИК в Москве вам сделают любую операцию на лице и теле лучшие специалисты в области пластической хирургии.",
@@ -55,7 +56,8 @@ STEPS = [("1 ЭТАП", "Консультация", "Осмотр, обсужд�
 
 CASES_LEAD = "Каждая работа — это план операции, подбор методики и сопровождение до полного восстановления. Мы публикуем результаты только с письменного согласия пациента, без ретуши и без смены ракурса между кадрами. Как хирург принимает решение о методике и что влияет на итог."
 CASES = [(f"{IMG}/case1", "Пластика лица · Ринопластика", None, "Ким Денис Сонхаевич"),
-         (f"{IMG}/case2", "Пластика лица · Ринопластика", None, "Ким Денис Сонхаевич")]
+         (f"{IMG}/case2", "Пластика лица · Ринопластика", None, "Ким Денис Сонхаевич"),
+         ("/assets/img/case1", "Пластика лица · Фейслифтинг", None, "Еременко Валерий Сергеевич")]
 
 FAQ = ["Отек после операции сохраняется неделю. Это нормально?", "Будут ли видны шрамы после блефаропластики?",
        "Как подготовиться к операции и какие анализы нужны?", "Через сколько дней можно вернуться к работе?",
@@ -63,14 +65,14 @@ FAQ = ["Отек после операции сохраняется неделю
 
 
 def dirs():
-    cards = "".join(f'''<article class="dir sx-dir" data-reveal style="--i:{i % 2}">
+    cards = "".join(f'''<article class="dir sx-dir js-reveal" style="--i:{i % 2}">
       <div class="dir__photo"><img src="{IMG}/{img}.webp" alt="" loading="lazy" width="300" height="400"></div>
       <div class="dir__body">
         <div class="dir__text"><h3 class="h3">{e(t)}</h3><p class="b muted">{e(d)}</p></div>
         <a class="btn btn--secondary dir__btn" href="{R["uslugi"]}">Смотреть услуги</a>
       </div>
     </article>''' for i, (img, t, d) in enumerate(DIRS))
-    return f'''<section class="sec-line sx-sec" id="napravleniya" data-spy>{head("Направления", "Направления пластической хирургии ОН КЛИНИК.")}
+    return f'''<section class="sec-line sx-sec js-spy" id="napravleniya">{head("Направления", "Направления пластической хирургии ОН КЛИНИК.")}
   <div class="dirs sx-dirs wrap">{cards}</div>
 </section>'''
 
@@ -84,13 +86,13 @@ def operations():
         <a class="btn btn--secondary sx-more" href="{link}">Подробнее</a>
       </div>
     </article>''' for img, t, d, p, link in OPS)
-    return f'''<section class="sec-line sx-sec" id="operacii" data-spy data-carousel>{head("Популярные операции", nav="1/1")}
-  <div class="track sx-ops" data-track>{cards}</div>
+    return f'''<section class="sec-line sx-sec js-spy js-carousel" id="operacii">{head("Популярные операции", nav="1/1")}
+  <div class="track sx-ops js-track">{cards}</div>
 </section>'''
 
 
 def akcii():
-    cards = "".join(f'''<article class="sx-ak" data-reveal style="--i:{i}">
+    cards = "".join(f'''<article class="sx-ak js-reveal" style="--i:{i}">
       <div class="sx-ak__photo"><img src="{IMG}/{img}.webp" alt="" loading="lazy" width="580" height="870"></div>
       <div class="sx-ak__body">
         <span class="sx-badge">до 31 августа</span>
@@ -99,7 +101,7 @@ def akcii():
         <a class="btn btn--secondary sx-more" href="{R["novost"]}">Подробнее об акции</a>
       </div>
     </article>''' for i, (img, t, p, old) in enumerate(AKCII))
-    return f'''<section class="sec-line sx-sec" id="akcii" data-spy>{head("Акции", "Действующие предложения клиники. Сроки и цены — с сайта ОН КЛИНИК.")}
+    return f'''<section class="sec-line sx-sec js-spy" id="akcii">{head("Акции", "Действующие предложения клиники. Сроки и цены — с сайта ОН КЛИНИК.")}
   <div class="sx-aks track">{cards}</div>
 </section>'''
 
@@ -144,7 +146,8 @@ def build():
         X.island(TOC),
     ])
     html = S.page("Пластическая хирургия — ОН КЛИНИК", content, css=X.CSS, inner=False, main_class="page--sx page--plastika",
-                  desc="Тестовая страница раздела ОН КЛИНИК: пластическая хирургия.", preload=f"{IMG}/hero.webp")
+                  desc="Тестовая страница раздела ОН КЛИНИК: пластическая хирургия.",
+                  preload=(f"{IMG}/hero-1440.webp 1440w, {IMG}/hero.webp 2400w", "100vw"))
     return f"{SLUG}.html", html
 
 

@@ -16,10 +16,10 @@ const widths = (process.argv[4] || '1920,1440,1024,768,390').split(',').map(Numb
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.evaluate(async () => { document.documentElement.style.scrollBehavior = 'auto'; for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 50)); } window.scrollTo(0, 0); });
     await page.waitForTimeout(1500);
-    await page.evaluate(() => { document.querySelectorAll('[data-reveal]').forEach(e => e.classList.add('is-in')); });
+    await page.evaluate(() => { document.querySelectorAll('.js-reveal').forEach(e => e.classList.add('is-in')); });
     await page.waitForTimeout(1000);
     await page.screenshot({ path: `${out}/full-${w}.png`, fullPage: true });
-    const ov = await page.evaluate(() => { const W = document.documentElement.clientWidth; const bad = []; document.querySelectorAll('body *').forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.right > W + 1 && !el.closest('.track, [data-track], .stats, .dirs, .docs, .tabs__list, .mmenu, .lightbox, .hero__media')) bad.push((typeof el.className === 'string' ? el.className : el.tagName) + ':' + Math.round(r.right)); }); return { W, sw: document.documentElement.scrollWidth, bad: bad.slice(0, 12) }; });
+    const ov = await page.evaluate(() => { const W = document.documentElement.clientWidth; const bad = []; document.querySelectorAll('body *').forEach(el => { const r = el.getBoundingClientRect(); if (r.width && r.right > W + 1 && !el.closest('.track, .js-track, .stats, .dirs, .docs, .tabs__list, .hdr__nav, .lightbox, .hero__media')) bad.push((typeof el.className === 'string' ? el.className : el.tagName) + ':' + Math.round(r.right)); }); return { W, sw: document.documentElement.scrollWidth, bad: bad.slice(0, 12) }; });
     console.log(w, JSON.stringify(ov), errs.length ? 'ERR ' + errs.join(' | ') : 'no errors');
     await ctx.close();
   }

@@ -35,12 +35,12 @@ def hero():
   {S.crumbs([("оборудование", R["oborudovanie"]), ("кислородная камера O2one-H810", None)])}
   <div class="pl-ahero__grid">
     <div class="pl-ahero__top">
-      <h1 class="pl-ahero__title" data-reveal>{e(TITLE)}</h1>
-      <p class="bl muted pl-ahero__lead" data-reveal style="--i:1">{e(LEAD)}</p>
+      <h1 class="pl-ahero__title js-reveal">{e(TITLE)}</h1>
+      <p class="bl muted pl-ahero__lead js-reveal" style="--i:1">{e(LEAD)}</p>
     </div>
-    <div class="pl-ahero__photo" data-reveal="fade">{P.img(SLUG, "hero.webp", TITLE, 1264, 841, lazy=False)}</div>
+    <div class="pl-ahero__photo js-reveal js-reveal--fade">{P.img(SLUG, "hero.webp", TITLE, 1264, 841, lazy=False)}</div>
     <div class="pl-ahero__bot">
-      <dl class="pl-facts" data-reveal style="--i:2">{facts}</dl>
+      <dl class="pl-facts js-reveal" style="--i:2">{facts}</dl>
       <a class="btn btn--primary pl-ahero__btn" href="#zapis">Записаться на процедуру</a>
     </div>
   </div>
@@ -49,15 +49,15 @@ def hero():
 
 def how():
     return f'''<section class="sec-line pl-a-sec pl-a-how">
-  <h2 class="pl-a-h wrap" data-reveal>Как это работает</h2>
-  <p class="pl-a-how__text wrap" data-reveal style="--i:1">{e(HOW)}</p>
+  <h2 class="pl-a-h wrap js-reveal">Как это работает</h2>
+  <p class="pl-a-how__text wrap js-reveal" style="--i:1">{e(HOW)}</p>
 </section>'''
 
 
 def effects():
-    items = "".join(f'<li data-reveal style="--i:{i}">{e(t)}</li>' for i, t in enumerate(EFFECTS))
+    items = "".join(f'<li class="js-reveal" style="--i:{i}">{e(t)}</li>' for i, t in enumerate(EFFECTS))
     return f'''<section class="sec-line pl-a-sec">
-  <h2 class="pl-a-h wrap" data-reveal>Что даёт после операции</h2>
+  <h2 class="pl-a-h wrap js-reveal">Что даёт после операции</h2>
   <div class="wrap"><ul class="pl-effects">{items}</ul></div>
 </section>'''
 
@@ -65,7 +65,7 @@ def effects():
 def areas():
     chips = "".join(f'<li>{e(t)}</li>' for t in AREAS)
     return f'''<section class="sec-line pl-areas">
-  <h2 class="pl-a-h" data-reveal>Где применяется</h2>
+  <h2 class="pl-a-h js-reveal">Где применяется</h2>
   <ul class="pl-areas__list">{chips}</ul>
   <p class="pl-areas__note">{e(AREAS_NOTE)}</p>
 </section>'''
@@ -75,15 +75,15 @@ def other():
     cards = []
     for i, (src, fit, title, desc) in enumerate(OTHER):
         pic = P.img(SLUG, src, title, cls="is-fit" if fit else "") if src else ""
-        cards.append(f'''<article class="pl-oth" data-reveal style="--i:{i}">
+        cards.append(f'''<article class="pl-oth js-reveal" style="--i:{i}">
       <a class="pl-oth__photo" href="{R['apparat']}" tabindex="-1" aria-hidden="true">{pic}</a>
       <h3 class="h4"><a href="{R['apparat']}">{e(title)}</a></h3>
       <p class="pl-oth__desc">{e(desc)}</p>
       <a class="lbl pl-oth__more" href="{R['apparat']}">Подробнее</a>
     </article>''')
     return f'''<section class="sec-line pl-a-sec pl-a-other">
-  <h2 class="pl-a-h wrap" data-reveal>Другое оборудование</h2>
-  <div class="pl-oths" data-track>{"".join(cards)}</div>
+  <h2 class="pl-a-h wrap js-reveal">Другое оборудование</h2>
+  <div class="pl-oths js-track">{"".join(cards)}</div>
 </section>'''
 
 

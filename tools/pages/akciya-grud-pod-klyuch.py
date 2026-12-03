@@ -52,7 +52,7 @@ FORM_STEPS = [("ШАГ 1", "Перезвоним", "В течение 15 мин�
 
 def head(title, sub=None, sub_cls=""):
     s = f'<p class="lsub{sub_cls}">{e(sub)}</p>' if sub else ""
-    return f'<div class="lhead"><h2 class="lh2" data-reveal>{e(title)}</h2>{s}</div>'
+    return f'<div class="lhead"><h2 class="lh2 js-reveal">{e(title)}</h2>{s}</div>'
 
 
 def hero():
@@ -60,7 +60,7 @@ def hero():
 <section class="lhero wrap">
   <div class="lhero__text">
     <span class="lbadge lbadge--dark">ТОЛЬКО С 1 ПО 31 АВГУСТА 2026</span>
-    <h1 class="lhero__title" data-reveal>Грудь вашей мечты<br>«под ключ»</h1>
+    <h1 class="lhero__title js-reveal">Грудь вашей мечты<br>«под ключ»</h1>
     <p class="lhero__lead">Увеличение груди с имплантами премиум-класса. Операция, наркоз, стационар и всё ведение — одной суммой, без доплат в процессе.</p>
     <div class="lprice"><span class="lprice__new">260{NB}000{NB}₽</span><s class="lprice__old">380{NB}000{NB}₽</s><span class="lbadge">ВЫГОДА 120{NB}000{NB}₽</span></div>
     <div class="lfree"><p class="lfree__title">Бесплатно до операции</p><p class="lfree__text">Консультация пластического хирурга · 3D-моделирование результата · разбор анализов</p></div>
@@ -72,7 +72,7 @@ def hero():
 
 
 def trust():
-    items = "".join(f'<li class="ltrust__item" data-reveal style="--i:{i}"><span class="ltrust__num">{e(n)}</span><span class="lt">{e(t)}</span></li>'
+    items = "".join(f'<li class="ltrust__item js-reveal" style="--i:{i}"><span class="ltrust__num">{e(n)}</span><span class="lt">{e(t)}</span></li>'
                     for i, (n, t) in enumerate(TRUST))
     return f'<ul class="ltrust wrap">{items}</ul>'
 
@@ -86,7 +86,7 @@ def package():
 
 
 def steps():
-    items = "".join(f'<li class="lstep" data-reveal style="--i:{i % 6}"><span class="lstep__n">{e(n)}</span><h3 class="h4">{e(t)}</h3><p class="lt">{e(d)}</p></li>'
+    items = "".join(f'<li class="lstep js-reveal" style="--i:{i % 6}"><span class="lstep__n">{e(n)}</span><h3 class="h4">{e(t)}</h3><p class="lt">{e(d)}</p></li>'
                     for i, (n, t, d) in enumerate(STEPS))
     return f'''<section class="lsec">
   <div class="wrap">{head("Как проходит", "От первого звонка до окончательного результата — шесть шагов.")}</div>
@@ -148,17 +148,26 @@ def form():
     st = "".join(f'<li class="lform__step"><span class="lstep__n">{e(n)}</span><h3 class="h4">{e(t)}</h3><p class="lt">{e(d)}</p></li>'
                  for n, t, d in FORM_STEPS)
     return f'''<section class="lform-sec wrap" id="zapis">
-  <form class="lform" data-lform novalidate>
-    <h2 class="lform__title" data-reveal>Записаться на акцию</h2>
+  <form class="lform js-lform" novalidate>
+    <h2 class="lform__title js-reveal">Записаться на акцию</h2>
     <p class="lform__sub">Оставьте контакты — администратор перезвонит в течение 15 минут в рабочее время, уточнит удобную дату и запишет к хирургу.</p>
     <ol class="lform__steps">{st}</ol>
     <div class="lform__fields">
       <label class="field"><input name="name" type="text" placeholder="Ваше имя" autocomplete="name"></label>
-      <label class="field"><input name="phone" type="tel" placeholder="Телефон*" autocomplete="tel" inputmode="tel" required data-lphone></label>
+      <label class="field"><input class="js-lphone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" autocomplete="tel" inputmode="tel" required></label>
       <label class="field"><input name="time" type="text" placeholder="Удобное время для звонка"></label>
     </div>
-    <div class="lform__submit"><button class="btn btn--primary" type="submit">ЗАПИСАТЬСЯ</button><p class="lt">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p></div>
-    <p class="b form-note" data-lnote aria-live="polite"></p>
+    <div class="lform__submit">
+      <label class="consent-check">
+        <input class="js-consent" type="checkbox" name="consent" required>
+        <span>Я даю согласие на{NB}<a href="/pacientam">обработку персональных данных</a></span>
+      </label>
+      <button class="btn btn--primary" type="submit">ЗАПИСАТЬСЯ</button>
+    </div>
+    <div class="form-note-wrap" aria-live="polite">
+      <p class="b form-note form-note--ok js-form-ok" hidden>Заявка отправлена! Администратор свяжется с вами в ближайшее время.</p>
+      <p class="b form-note form-note--err js-form-err" hidden>Проверьте номер телефона и подтвердите согласие на обработку персональных данных.</p>
+    </div>
   </form>
 </section>'''
 

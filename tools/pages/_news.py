@@ -35,7 +35,7 @@ def news_card(i, img, w, h, title, lead, meta, href, logo=None, extra_cls=""):
     lead_html = "<br>".join(e(x) for x in lead.replace("\r\n", "\n").split("\n"))
     meta_html = "".join(f"<span>{e(m)}</span>" for m in meta)
     cls = f"nw-card {extra_cls}".strip()
-    return f'''<article class="{cls}" data-reveal style="--i:{i % 3}">
+    return f'''<article class="{cls} js-reveal" style="--i:{i % 3}">
       <a class="nw-card__photo" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy" width="{w}" height="{h}"></a>
       {logo_html}<div class="nw-card__text">
         <h2 class="h4"><a href="{href}">{e(title)}</a></h2>

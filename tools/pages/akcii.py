@@ -57,7 +57,7 @@ def promo(i, img, term, disc, title, desc, price, old):
     badges = (f'<span class="nw-badge">{e(term)}</span>' if term else "") + (f'<span class="nw-badge nw-badge--dark">{e(disc)}</span>' if disc else "")
     desc_html = f'<p class="nw-promo__desc">{e(desc)}</p>' if desc else ""
     old_html = f'<s>{e(old)}</s>' if old else ""
-    return f'''<article class="nw-promo" data-reveal style="--i:{i % 3}">
+    return f'''<article class="nw-promo js-reveal" style="--i:{i % 3}">
       <a class="nw-promo__photo" href="{href}" tabindex="-1" aria-hidden="true"><img src="/assets/img/{SLUG}/{img}-600.webp" srcset="/assets/img/{SLUG}/{img}-600.webp 600w, /assets/img/{SLUG}/{img}.webp 1160w" sizes="(max-width: 767px) 300px, (max-width: 1199px) 50vw, 580px" alt="" loading="lazy" width="580" height="326"></a>
       <div class="nw-promo__body">
         <div class="nw-badges">{badges}</div>
@@ -70,31 +70,31 @@ def promo(i, img, term, disc, title, desc, price, old):
 
 
 def special():
-    cards = "".join(f'''<article class="nw-spec" data-reveal style="--i:{i}">
+    cards = "".join(f'''<article class="nw-spec js-reveal" style="--i:{i}">
       <div class="nw-spec__text"><h3 class="h4">{e(t)}</h3><p class="b nw-spec__desc">{e(d)}</p></div>
       <a class="btn btn--secondary nw-spec__btn" href="#">{e(b)}</a>
     </article>''' for i, (t, d, b) in enumerate(SPECIAL))
     t, d, b = HINT
-    cards += f'''<article class="nw-spec nw-spec--photo" data-reveal style="--i:2">
+    cards += f'''<article class="nw-spec nw-spec--photo js-reveal" style="--i:2">
       <img class="nw-spec__bg" src="/assets/img/{SLUG}/special.webp" alt="" loading="lazy" width="1160" height="492">
       <div class="nw-spec__glass">
         <div class="nw-spec__text"><h3 class="h4">{e(t)}</h3><p class="b nw-spec__desc">{e(d)}</p></div>
         <a class="btn btn--secondary nw-spec__btn" href="#">{e(b)}</a>
       </div>
     </article>'''
-    return f'''<section class="nw-sec nw-sec--spec" data-carousel>
-  <div class="nw-sec__head wrap"><h2 class="nw-h44" data-reveal>Особые предложения</h2>{N.snav("Особые предложения")}</div>
-  <div class="nw-spec-grid" data-track>{cards}</div>
+    return f'''<section class="nw-sec nw-sec--spec js-carousel">
+  <div class="nw-sec__head wrap"><h2 class="nw-h44 js-reveal">Особые предложения</h2>{N.snav("Особые предложения")}</div>
+  <div class="nw-spec-grid js-track">{cards}</div>
 </section>'''
 
 
 def filters():
     dirs = [("all", "Все")] + DIRS
-    d_chips = "".join(f'<button class="nw-chip{" is-on" if k == "all" else ""}" type="button" data-dir-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(n)}</button>' for k, n in dirs)
+    d_chips = "".join(f'<button class="nw-chip js-dir-filter{" is-on" if k == "all" else ""}" type="button" data-dir-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(n)}</button>' for k, n in dirs)
     c_chips = "".join(f'<button class="nw-chip" type="button">{e(n)}</button>' for n in CLINICS)  # к каким клиникам относятся акции, в макете не указано
     return f'''<section class="nw-sec nw-filters">
-  <div class="nw-filter"><span class="nw-filter__label">Направление</span><div class="nw-filter__chips" data-track>{d_chips}</div></div>
-  <div class="nw-filter"><span class="nw-filter__label">Клиника</span><div class="nw-filter__chips" data-track>{c_chips}</div></div>
+  <div class="nw-filter"><span class="nw-filter__label">Направление</span><div class="nw-filter__chips js-track">{d_chips}</div></div>
+  <div class="nw-filter"><span class="nw-filter__label">Клиника</span><div class="nw-filter__chips js-track">{c_chips}</div></div>
 </section>'''
 
 
@@ -102,17 +102,17 @@ def direction(key, name):
     items = PROMOS[key]
     cards = "".join(promo(i, *p) for i, p in enumerate(items))
     nav = N.snav(name) if len(items) > 1 else ""
-    return f'''<section class="nw-sec nw-sec--dir" data-dir="{key}" data-carousel>
-  <div class="nw-sec__head nw-sec__head--rule wrap"><h2 class="nw-h44" data-reveal>{e(name)}</h2>{nav}</div>
-  <div class="nw-promo-grid" data-track>{cards}</div>
+    return f'''<section class="nw-sec nw-sec--dir js-dir-sec js-carousel" data-dir="{key}">
+  <div class="nw-sec__head nw-sec__head--rule wrap"><h2 class="nw-h44 js-reveal">{e(name)}</h2>{nav}</div>
+  <div class="nw-promo-grid js-track">{cards}</div>
 </section>'''
 
 
 def final():
     return '''<section class="nw-sec nw-final wrap">
-  <h2 class="h3" data-reveal>Не выбрали акцию?</h2>
-  <p class="b nw-final__text" data-reveal style="--i:1">Хирург бесплатно разберёт задачу и подскажет, какое предложение подойдёт именно вам.</p>
-  <a class="btn btn--primary nw-final__btn" href="#zapis" data-reveal style="--i:2">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ</a>
+  <h2 class="h3 js-reveal">Не выбрали акцию?</h2>
+  <p class="b nw-final__text js-reveal" style="--i:1">Хирург бесплатно разберёт задачу и подскажет, какое предложение подойдёт именно вам.</p>
+  <a class="btn btn--primary nw-final__btn js-reveal" href="#zapis" style="--i:2">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ</a>
 </section>'''
 
 

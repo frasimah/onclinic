@@ -27,7 +27,7 @@ PREP = [
 
 
 def sections():
-    cards = "".join(f'''<article class="pc-card" data-reveal style="--i:{i % 2}">
+    cards = "".join(f'''<article class="pc-card js-reveal" style="--i:{i % 2}">
       <a class="pc-card__photo" href="{link}" tabindex="-1" aria-hidden="true"><img src="{IMG}/{img}.webp" alt="" loading="lazy" width="520" height="390"></a>
       <div class="pc-card__body">
         <h2 class="info-t">{e(title)}</h2>
@@ -39,7 +39,7 @@ def sections():
 
 
 def prep():
-    items = "".join(f'<li data-reveal style="--i:{i}"><h3 class="h4">{e(t)}</h3><p class="bl muted">{e(d)}</p></li>' for i, (t, d) in enumerate(PREP))
+    items = "".join(f'<li class="js-reveal" style="--i:{i}"><h3 class="h4">{e(t)}</h3><p class="bl muted">{e(d)}</p></li>' for i, (t, d) in enumerate(PREP))
     return f'''<section class="sec-line pc-prep-sec">{shead("Перед приёмом", 100, 50)}
   <div class="wrap"><ul class="pc-prep">{items}</ul></div>
 </section>'''
