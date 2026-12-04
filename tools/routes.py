@@ -32,6 +32,13 @@ R = {
     "kredit": "/kredit",                          # Кредит и рассрочка
     "pacientam": "/pacientam",                    # Пациентам
     "licenzii": "/licenzii",                      # Лицензии
+    "vakansii": "/vakansii",                      # Вакансии
+    "vakansiya": "/vakansiya",                    # Вакансия — детальная
+    "novost_detail": "/novost-detalnaya",         # Новость — детальная
+    "uhod": "/sredstva-po-uhodu",                 # Средства по уходу
+    "problemy": "/problemy-i-resheniya",          # Проблемы и решения
+    "problema": "/problema",                      # Проблема и решение — детальная
+    "blog": "/beauty-blog",                       # Beauty Блог
 }
 
 # подписи пунктов меню и подвала → страница (чего нет в макетах — остаётся «#»)
@@ -42,6 +49,8 @@ LABELS = {
     "Видео": "video", "Отзывы": "otzyvy", "Лечение в кредит": "kredit", "Вопрос — ответ": "faq", "Кейсы": "keisy",
     "Лицензии и сертификаты": "licenzii", "Оборудование": "oborudovanie", "СМИ о нас": "smi",
     "Видеоотзывы": "video", "Кредит и рассрочка": "kredit", "Вопрос-ответ": "faq",
+    "Вакансии": "vakansii", "Проблемы и решения": "problemy", "Средства по уходу": "uhod",
+    "Beauty блог": "blog", "BEAUTY БЛОГ": "blog", "Полезная информация": "blog",
     # услуги со своими страницами; «Инъекционная косметология» ведёт на её свёрстанную услугу — биоревитализацию
     "Блефаропластика": "blefaroplastika", "Ринопластика": "rinoplastika", "Биоревитализация": "biorevitalizaciya",
     "Инъекционная косметология": "biorevitalizaciya",

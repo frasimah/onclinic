@@ -32,7 +32,7 @@ def build():
     cards = []
     for i, (img, t, lead) in enumerate(ITEMS + ITEMS):
         cls = "nw-card--dup" if i >= len(ITEMS) else ("nw-card--last-m" if i == len(ITEMS) - 1 else "")
-        cards.append(N.news_card(i, f"/assets/img/{SLUG}/{img}.webp", 580, 326, t, lead, (DATE,), R["novost"], extra_cls=cls))
+        cards.append(N.news_card(i, f"/assets/img/{SLUG}/{img}.webp", 580, 326, t, lead, (DATE,), R["novost_detail"], extra_cls=cls))
     content = "\n".join([
         S.phead("Новости", [("новости", None)]),
         f'''<section class="nw-list">

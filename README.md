@@ -14,5 +14,18 @@
 
 Собрать всё: `python3 tools/build_all.py`. Локально: `python3 tools/serve.py 8090` (чистые адреса и 404, как на Vercel).
 Проверка: `node tools/shoot.js <папка> http://localhost:8090/<адрес>` — снимки и поиск переполнения/ошибок.
-Выкладка: `vercel deploy --prod` (проект `kataagency/onclinic-home`, https://onclinic-home.vercel.app). Страницы закрыты
-от индексации (`noindex`). Инструкция для исполнителей — `tools/AGENTS.md`.
+Выкладка: `vercel deploy --prod` (проект `kataagency/onclinic-home`, https://onclinic-home.vercel.app).
+Репозитории:
+- Исходный сайт и генератор: https://github.com/frasimah/onclinic
+- Статический экспорт (GitHub Pages): https://github.com/frasimah/onclinic-site → https://frasimah.github.io/onclinic-site/
+
+Новые разделы:
+- `/vakansii` (`vakansii.html`) — Вакансии
+- `/vakansiya` (`vakansiya.html`) — Вакансия — детальная
+- `/novost-detalnaya` (`novost-detalnaya.html`) — Новость — детальная
+- `/sredstva-po-uhodu` (`sredstva-po-uhodu.html`) — Средства по уходу
+- `/problemy-i-resheniya` (`problemy-i-resheniya.html`) — Проблемы и решения
+- `/problema` (`problema.html`) — Проблема и решение — детальная
+- `/beauty-blog` (`beauty-blog.html`) — Beauty Блог
+
+Страницы закрыты от индексации (`noindex`). Инструкция для исполнителей — `tools/AGENTS.md`.
