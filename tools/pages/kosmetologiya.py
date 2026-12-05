@@ -16,7 +16,7 @@ SLUG = "kosmetologiya"
 IMG = f"/assets/img/{SLUG}"
 ICO = f"/assets/icons/{SLUG}"
 
-TOC = [("problemy", "Какие проблемы решает"), ("napravleniya", "Направления"), ("oborudovanie", "Оборудование"),
+TOC = [("problemy", "Какие проблемы решает"), ("napravleniya", "Направления"), ("video", "Видео"), ("oborudovanie", "Оборудование"),
        ("kosmetologi", "Наши косметологи"), ("keisy", "Кейсы"), ("faq", "Вопрос-ответ")]
 
 PROMOS = [("promo1", "Приём косметолога", "<b>бесплатно</b> для первичных пациентов"),
@@ -71,6 +71,20 @@ def dirs():
 </section>'''
 
 
+def video():
+    return f'''<section class="sec-line sx-sec sx-video-sec js-spy" id="video">{head("Видео")}
+  <div class="wrap"><div class="sx-video">
+    <a class="sx-video__media js-reveal js-reveal--fade" href="{R['video']}" aria-label="Смотреть видео: Косметология">
+      <span class="sx-video__play"><img src="/assets/icons/blefaroplastika/play.svg" alt="" width="60" height="60"></span>
+    </a>
+    <div class="sx-video__body">
+      <h3 class="h3">Косметология</h3>
+      <p class="b">Клиника антивозрастной медицины: гладкая кожа, удаление причин проблем. Всё как в Европе</p>
+    </div>
+  </div></div>
+</section>'''
+
+
 def equipment():
     cards = "".join(f'''<a class="sx-eq js-reveal" href="{R["apparat"]}" style="--i:{i}">
       <span class="sx-eq__photo"><img class="{"is-fit" if fit else ""}" src="{IMG}/{img}.webp" alt="" loading="lazy" width="580" height="400"></span>
@@ -91,6 +105,7 @@ def build():
         X.intro(TOC, LEAD, PARAS, "kosm"),
         problems(),
         rule(), dirs(),
+        rule(), video(),
         rule(), equipment(),
         X.why(), X.awards_row(),
         X.doctors("Наши косметологи", "kosmetologi"),

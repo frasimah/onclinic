@@ -124,6 +124,16 @@ def videos():
 </section>'''
 
 
+def reviews():
+    # кнопку «Все отзывы» переносим прямо под отзывы — над блоком рейтингов .trust
+    html = B.reviews()
+    m = re.search(r'(\s*<div class="sec-btn wrap">.*?</div>)', html, flags=re.S)
+    if m:
+        btn = m.group(1)
+        html = html.replace(btn, "", 1).replace('\n  <ul class="trust wrap">', f'{btn}\n  <ul class="trust wrap">', 1)
+    return html
+
+
 def diplomas():
     # блок «Лицензии» Главной под заголовком макета; кнопки «Все лицензии» в макете врача нет
     html = B.licenses().replace('<h2 class="h2 js-reveal">Лицензии</h2>', '<h2 class="h2 js-reveal">Дипломы и сертификаты</h2>')
@@ -133,7 +143,7 @@ def diplomas():
 
 
 def build():
-    content = "\n".join([head(), about(), prices(), B.cases(), videos(), B.reviews(), diplomas(), B.cta(), B.addresses()])
+    content = "\n".join([head(), about(), prices(), B.cases(), videos(), reviews(), diplomas(), B.cta(), B.addresses()])
     return f"{SLUG}.html", S.page(f"{NAME} — ОН КЛИНИК", content, css=["css/people.css"], main_class="people vrach",
                                   desc="Тестовая страница ОН КЛИНИК: врач.", preload=f"{IMG}/photo.webp")
 
