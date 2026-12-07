@@ -76,6 +76,7 @@ ACT = ["Обратите внимание! Консультация пласти
        f"косметолога в подарок!"]
 
 OTHER = ["c1", "c2", "c3", "c2", "c3"]  # «Другие кейсы»: 3 на экране, счётчик 1/3 — как в макете
+DIRS = [("Пластическая хирургия", R["plastika"]), ("Маммопластика", R["uslugi"]), ("Увеличение груди", R["uslugi"])]
 
 
 def hero():
@@ -102,6 +103,9 @@ def hero():
     <div class="khero__btns">
       <a class="btn btn--primary" href="#zapis"><span class="kc-d">Записаться на консультацию</span><span class="kc-m">Записаться</span></a>
       <a class="btn btn--secondary" href="{R["keisy"]}">Все кейсы</a>
+    </div>
+    <div class="khero__dirs">
+      {"".join(f'<a class="kdir-btn" href="{href}">{e(label)}</a>' for label, href in DIRS)}
     </div>
   </div>
 </section>'''
@@ -175,7 +179,7 @@ def prices():
     items = "".join(
         f'''<div class="kprice__item js-reveal" style="--i:{i}">
       <h3 class="h4">{e(name)}</h3>
-      <p class="kprice__val"><span class="h3">{e(price)}</span>{f'<s class="bl muted">{e(old)}</s>' if old else ''}</p>
+      <p class="kprice__val"><span class="h3{" kprice__sale" if old else ""}">{e(price)}</span>{f'<s class="bl muted">{e(old)}</s>' if old else ''}</p>
     </div>''' for i, (name, price, old) in enumerate(PRICES)
     )
     return f'''<section class="kprice sec-line">

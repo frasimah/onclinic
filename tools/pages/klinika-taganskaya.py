@@ -65,7 +65,6 @@ def hero():
     <div class="pl-hero__text">
       <h1 class="h1 pl-hero__title js-reveal">ОН КЛИНИК на Таганской</h1>
     </div>
-    <div class="pl-hero__photo js-reveal js-reveal--fade">{P.img(SLUG, "hero.webp", "ОН Клиник на Таганской", 1500, 1000, lazy=False)}</div>
   </div>
 </section>'''
 
@@ -196,11 +195,14 @@ def admin():
 </section>'''
 
 
+def reviews():
+    return B.reviews().replace('<section class="reviews js-carousel">', '<section class="reviews sec-line js-carousel">', 1)
+
+
 def build():
     content = "\n".join([hero(), RULE, route(), contacts(), facilities(), doctors(), equipment(), awards(), gallery(),
-                         licenses(), about(), admin(), B.addresses()])
-    return f"{SLUG}.html", S.page("ОН Клиник на Таганской — ОН КЛИНИК", content, css=P.CSS, main_class="pl pl-tag",
-                                  preload=f"assets/img/{SLUG}/hero.webp")
+                         reviews(), licenses(), about(), admin(), B.addresses()])
+    return f"{SLUG}.html", S.page("ОН Клиник на Таганской — ОН КЛИНИК", content, css=P.CSS, main_class="pl pl-tag")
 
 
 if __name__ == "__main__":

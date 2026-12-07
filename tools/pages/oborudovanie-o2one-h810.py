@@ -79,7 +79,7 @@ def other():
       <a class="pl-oth__photo" href="{R['apparat']}" tabindex="-1" aria-hidden="true">{pic}</a>
       <h3 class="h4"><a href="{R['apparat']}">{e(title)}</a></h3>
       <p class="pl-oth__desc">{e(desc)}</p>
-      <a class="lbl pl-oth__more" href="{R['apparat']}">Подробнее</a>
+      <a class="btn btn--secondary pl-oth__more" href="{R['apparat']}">Подробнее</a>
     </article>''')
     return f'''<section class="sec-line pl-a-sec pl-a-other">
   <h2 class="pl-a-h wrap js-reveal">Другое оборудование</h2>

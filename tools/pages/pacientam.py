@@ -32,14 +32,14 @@ def sections():
       <div class="pc-card__body">
         <h2 class="info-t">{e(title)}</h2>
         <p class="bl muted">{e(text)}</p>
-        <a class="btn btn--secondary pc-card__btn" href="{link}">Перейти</a>
+        <a class="btn btn--secondary pc-card__btn" href="{link}">Подробнее</a>
       </div>
     </article>''' for i, (img, title, text, link) in enumerate(CARDS))
     return f'<section class="wrap"><div class="pc-grid">{cards}</div></section>'
 
 
 def prep():
-    items = "".join(f'<li class="js-reveal" style="--i:{i}"><h3 class="h4">{e(t)}</h3><p class="bl muted">{e(d)}</p></li>' for i, (t, d) in enumerate(PREP))
+    items = "".join(f'<li class="js-reveal" style="--i:{i}"><h3 class="h4">{e(t)}</h3><p class="bl muted">{e(d)}</p><a class="btn btn--secondary pc-prep__btn" href="{R["faq"]}">Подробнее</a></li>' for i, (t, d) in enumerate(PREP))
     return f'''<section class="sec-line pc-prep-sec">{shead("Перед приёмом", 100, 50)}
   <div class="wrap"><ul class="pc-prep">{items}</ul></div>
 </section>'''

@@ -66,7 +66,6 @@ def build():
     tags_html = "".join(f'<span class="ex-tag">{e(t)}</span>' for t in TAGS)
     head = f'''<section class="ex-vac-head wrap">
   {S.crumbs([("о центре", None), ("вакансии", R["vakansii"]), ("врач пластический хирург", None)])}
-  <p class="ex-label">ВАКАНСИЯ  ·  ОН КЛИНИК НА НОВОМ АРБАТЕ</p>
   <h1 class="h1 js-reveal">Вакансия врача пластического хирурга</h1>
   <div class="ex-tags">{tags_html}</div>
 </section>'''
@@ -84,7 +83,6 @@ def build():
     <aside class="ex-side-card js-reveal" style="--i:1">
       <div class="h4">Условия и контакты</div>
       <dl class="ex-side-dl">{summary_rows}</dl>
-      <a class="btn btn--primary btn--block" href="#otklik">Откликнуться на вакансию</a>
     </aside>
   </div>
 </section>'''

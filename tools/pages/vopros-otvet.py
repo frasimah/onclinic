@@ -22,7 +22,7 @@ def toolbar():
     chips = "".join(f'<span class="qa-chip{" is-on" if i == 0 else ""}">{e(c)}</span>' for i, c in enumerate(CHIPS))
     return f'''<div class="qa-bar">
     <a class="btn btn--primary qa-ask-m" href="#zapis">Задать вопрос</a>
-    <div class="qa-filter"><span class="b qa-filter__lbl">Направление</span><div class="track qa-chips">{chips}</div></div>
+    <div class="qa-filter"><div class="track qa-chips">{chips}</div></div>
     <a class="btn btn--secondary qa-ask-d" href="#zapis">Задать вопрос</a>
   </div>'''
 

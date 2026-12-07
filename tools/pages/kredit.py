@@ -44,8 +44,31 @@ def steps():
 </section>'''
 
 
+def installment_form():
+    return f'''<section class="cta sec-line" id="zapis">
+  <div class="cta__photo js-reveal js-reveal--fade"><picture><source media="(max-width: 767px)" srcset="/assets/img/cta-m.webp"><img src="/assets/img/cta.webp" alt="Консультация в ОН КЛИНИК" loading="lazy" width="960" height="854"></picture></div>
+  <form class="cta__form js-form" novalidate>
+    <div class="cta__head"><h2 class="h2 js-reveal">Заявка на рассрочку</h2><p class="bl js-reveal" style="--i:1">Рассрочка без процентов и без скрытых условий. Условия выплат подбираются под ваш бюджет</p></div>
+    <div class="fields">
+      <label class="field"><input name="name" type="text" placeholder="Имя*" autocomplete="name" required></label>
+      <label class="field"><input class="js-phone" name="phone" type="tel" placeholder="Телефон*" autocomplete="tel" inputmode="tel" required></label>
+      <label class="field field--select"><select name="service" aria-label="Услуга"><option value="">Услуга</option><option>Пластическая хирургия</option><option>Косметология</option><option>Маммопластика</option><option>Ринопластика</option><option>Блефаропластика</option><option>Липосакция</option><option>Другая услуга</option></select></label>
+    </div>
+    <label class="consent-check">
+      <input class="js-consent" type="checkbox" name="consent" required>
+      <span>Я даю согласие на{B.NB}<a href="{R['pacientam']}">обработку персональных данных</a></span>
+    </label>
+    <button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
+    <div class="form-note-wrap" aria-live="polite">
+      <p class="b form-note form-note--ok js-form-ok" hidden>Заявка отправлена! Администратор свяжется с{B.NB}вами в ближайшее время.</p>
+      <p class="b form-note form-note--err js-form-err" hidden>Проверьте имя, телефон и согласие на обработку данных.</p>
+    </div>
+  </form>
+</section>'''
+
+
 def build():
-    content = "\n".join([head(), conditions(), steps(), B.cta()])
+    content = "\n".join([head(), conditions(), steps(), installment_form()])
     return f"{SLUG}.html", S.page("Кредит и рассрочка — ОН КЛИНИК", content, css=CSS, main_class="info info--kredit")
 
 

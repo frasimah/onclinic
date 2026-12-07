@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _news as N  # noqa: E402
+import build as B  # noqa: E402
 import layout as S  # noqa: E402
 from build import e  # noqa: E402
 from routes import R  # noqa: E402
@@ -52,19 +53,20 @@ PROMOS = {
 }
 
 
-def promo(i, img, term, disc, title, desc, price, old):
+def promo(i, img, term, disc, title, desc, price, old, extra_cls=""):
     href = R["novost"]  # акции «Грудь под ключ» в этом списке нет — все карточки ведут на детальную страницу акции
-    badges = (f'<span class="nw-badge">{e(term)}</span>' if term else "") + (f'<span class="nw-badge nw-badge--dark">{e(disc)}</span>' if disc else "")
+    badges = f'<div class="nw-badges"><span class="nw-badge">{e(term)}</span></div>' if term else ""
     desc_html = f'<p class="nw-promo__desc">{e(desc)}</p>' if desc else ""
     old_html = f'<s>{e(old)}</s>' if old else ""
-    return f'''<article class="nw-promo js-reveal" style="--i:{i % 3}">
+    cls = f"nw-promo {extra_cls}".strip()
+    return f'''<article class="{cls} js-reveal" style="--i:{i % 3}">
       <a class="nw-promo__photo" href="{href}" tabindex="-1" aria-hidden="true"><img src="/assets/img/{SLUG}/{img}-600.webp" srcset="/assets/img/{SLUG}/{img}-600.webp 600w, /assets/img/{SLUG}/{img}.webp 1160w" sizes="(max-width: 767px) 300px, (max-width: 1199px) 50vw, 580px" alt="" loading="lazy" width="580" height="326"></a>
       <div class="nw-promo__body">
-        <div class="nw-badges">{badges}</div>
+        {badges}
         <h3 class="h4 nw-promo__title"><a href="{href}">{e(title)}</a></h3>
         {desc_html}
         <p class="nw-promo__price"><b>{e(price)}</b>{old_html}</p>
-        <a class="btn btn--secondary nw-promo__btn" href="{href}">Подробнее об акции</a>
+        <a class="btn btn--secondary nw-promo__btn" href="{href}">Подробнее</a>
       </div>
     </article>'''
 
@@ -100,19 +102,12 @@ def filters():
 
 def direction(key, name):
     items = PROMOS[key]
-    cards = "".join(promo(i, *p) for i, p in enumerate(items))
-    nav = N.snav(name) if len(items) > 1 else ""
-    return f'''<section class="nw-sec nw-sec--dir js-dir-sec js-carousel" data-dir="{key}">
-  <div class="nw-sec__head nw-sec__head--rule wrap"><h2 class="nw-h44 js-reveal">{e(name)}</h2>{nav}</div>
-  <div class="nw-promo-grid js-track">{cards}</div>
-</section>'''
-
-
-def final():
-    return '''<section class="nw-sec nw-final wrap">
-  <h2 class="h3 js-reveal">Не выбрали акцию?</h2>
-  <p class="b nw-final__text js-reveal" style="--i:1">Хирург бесплатно разберёт задачу и подскажет, какое предложение подойдёт именно вам.</p>
-  <a class="btn btn--primary nw-final__btn js-reveal" href="#zapis" style="--i:2">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ</a>
+    cards = "".join(promo(i, *p, extra_cls="nw-promo--extra" if i >= 3 else "") for i, p in enumerate(items))
+    more = '<div class="nw-more nw-more--m wrap"><button class="btn btn--secondary js-nw-more" type="button">Показать ещё</button></div>' if len(items) > 3 else ""
+    return f'''<section class="nw-sec nw-sec--dir js-dir-sec" data-dir="{key}">
+  <div class="nw-sec__head nw-sec__head--rule wrap"><h2 class="nw-h44 js-reveal">{e(name)}</h2></div>
+  <div class="nw-promo-grid">{cards}</div>
+  {more}
 </section>'''
 
 
@@ -120,7 +115,7 @@ def build():
     lead_m = f'<p class="bl phead__lead nw-lead-m">{e(LEAD_M)}</p>'
     content = "\n".join([
         S.phead("Акции", [("акции", None)], lead=LEAD_D, extra=lead_m),
-        special(), filters(), *(direction(k, n) for k, n in DIRS), final(),
+        special(), filters(), *(direction(k, n) for k, n in DIRS), B.cta(),
     ])
     return f"{SLUG}.html", S.page("Акции — ОН КЛИНИК", content, css=N.CSS, js=["js/news.js"], main_class="nw nw--akcii",
                                   desc="Акции и специальные предложения ОН КЛИНИК.")

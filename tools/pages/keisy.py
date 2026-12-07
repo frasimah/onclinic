@@ -15,6 +15,8 @@ SLUG = "keisy"
 LEAD = "Работы наших хирургов и косметологов. Все фотографии публикуются с письменного согласия пациента, без ретуши и без изменения ракурса между кадрами «до» и «после»."
 TAGS = ["Липосакция", "Лазерное омоложение SmartXide", "Риносептопластика", "Пластика шеи",
         "SMAS-лифтинг (Ultraformer III)", "Липоскульптура", "Абдоминопластика", "Липофилинг"]
+EXTRA_TAGS = ["Маммопластика", "Блефаропластика", "Фейслифтинг", "Отопластика", "Подтяжка груди",
+              "Контурная пластика", "Биоревитализация", "RF-лифтинг Morpheus 8", "Интимная пластика", "Ментопластика"]
 # порядок карточек — как в макете (3 ряда по 3); на телефоне видно 3, в две колонки — 8, остальные по «Показать ещё»
 ORDER = ["c1", "c2", "c3", "c2", "c3", "c1", "c3", "c1", "c2"]
 NOTICE = "Результат индивидуален и зависит от исходных данных, возраста и особенностей организма. Имеются противопоказания, необходима консультация специалиста."
@@ -26,14 +28,18 @@ ALERT = ('<svg class="knotice__ico" viewBox="0 0 28 28" aria-hidden="true"><circ
 
 
 def filters():
-    opts = "".join(f'<option value="{i + 1}">{e(t)}</option>' for i, t in enumerate(TAGS))
-    tags = "".join(f'<li><button class="ktag js-ktag" type="button" data-ktag="{i + 1}" aria-pressed="false"># {e(t)}</button></li>' for i, t in enumerate(TAGS))
+    all_tags = TAGS + EXTRA_TAGS
+    opts = "".join(f'<option value="{i + 1}">{e(t)}</option>' for i, t in enumerate(all_tags))
+    tags = "".join(
+        f'<li{"" if i < len(TAGS) else " class=\"ktag-item--extra\""}><button class="ktag js-ktag" type="button" data-ktag="{i + 1}" aria-pressed="false"># {e(t)}</button></li>'
+        for i, t in enumerate(all_tags)
+    )
     return f'''<div class="kfilter wrap js-kfilter">
   <label class="b kfilter__label" for="kdir">Направление услуги</label>
   <div class="kselect"><select id="kdir" class="b js-kselect"><option value="">Все</option>{opts}</select>{CARET}</div>
 </div>
 <div class="wrap"><hr class="krule"></div>
-<ul class="ktags track wrap js-ktags">{tags}<li><span class="ktag ktag--more">+10</span></li></ul>'''
+<ul class="ktags track wrap js-ktags">{tags}<li><button class="ktag ktag--more js-ktags-more" type="button" aria-expanded="false" data-open="+10" data-close="Свернуть">+10</button></li></ul>'''
 
 
 def grid():
