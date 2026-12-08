@@ -11,24 +11,32 @@ from routes import R  # noqa: E402
 e, ARR, NB = B.e, B.ARR, B.NB
 IMG = "/assets/img/video-otzyvy"
 
+DIR_CHIPS = [
+    ("all", "Все направления"),
+    ("plastic", "Пластическая хирургия"),
+    ("cosmetology", "Косметология"),
+    ("trichology", "Трихология"),
+    ("podology", "Медицинский маникюр и педикюр"),
+]
+
 MAISKY, EREMENKO = "Майский Иван Алексеевич", "Еременко Валерий Сергеевич"
 _R = [
     ("Елена З.", "Делала блефаропластику, врач посоветовал микротоки для снятия отеков. Честно, не ожидала такого эффекта! Синяки ушли за неделю, вместо двух, как обещали. Очень довольна сервисом в ОН КЛИНИК.",
-     "25 сентября 2023", MAISKY),
+     "25 сентября 2023", MAISKY, "plastic"),
     ("Екатерина В.", "После абдоминопластики переживала, что долго будут отеки и шов заживет грубо. Хирург посоветовала курс TECAR-терапии. Начала на 5-й день. Уже после третьей процедуры отек спал настолько, что смогла надеть обычную одежду. Шов заживал ровно, рубец сейчас тонкий и светлый. Очень довольна, что добавила этот метод в реабилитацию!",
-     "09 апреля 2026", EREMENKO),
+     "09 апреля 2026", EREMENKO, "plastic"),
     ("Анна Е.", "Я очень боялась отеков после ринопластики, так как у меня ответственная работа и не было возможности сидеть дома месяц. Хирург в ОН КЛИНИК посоветовал курс кислородной камеры. Эффект превзошел ожидания! Уже на 4-й день после операции я могла выйти в люди с легким тональным кремом – синяки под глазами практически исчезли, а основной отек спал через неделю. Очень довольна, что не пожалела времени на реабилитацию.",
-     "25 сентября 2023", MAISKY),
+     "25 сентября 2023", MAISKY, "plastic"),
     ("Светлана М.", "Беспокоил купероз и тусклый цвет лица. После курса лицо засияло, краснота ушла. Аппарат современный, специалисты вежливые. Теперь буду ходить на поддерживающие сеансы только в ОН КЛИНИК.",
-     "09 апреля 2026", EREMENKO),
+     "09 апреля 2026", EREMENKO, "cosmetology"),
 ]
 REVIEWS = _R * 2  # в макете восемь карточек: четыре отзыва дважды
 
-# img, позиция кадра на телефоне (лицо в центре кадра), имя, текст, дата, врач
+# img, позиция кадра на телефоне (лицо в центре кадра), имя, текст, дата, врач, направление
 _SERGEY = ("sergey", "60%", "Сергей", "Как я вернул прекрасное зрение после шестидесяти лет! Мой благодарный видеоотзыв об успешном поэтапном лечении катаракты и отслоения сетчатки благодаря настоящему профессионализму и золотым рукам врача Селивановой Людмилы Юрьевны.",
-           "25 сентября 2023", EREMENKO)
+           "25 сентября 2023", EREMENKO, "plastic")
 _ANNA = ("anna", "50%", "Анна Е.", "Пациентка делится историей лечения врожденной дисплазии бедра после двух лет постоянной боли и благодарит доктора Самойлова за скорую операцию, а менеджера Викторию — за чуткое сопровождение.",
-         "25 сентября 2023", EREMENKO)
+         "25 сентября 2023", EREMENKO, "cosmetology")
 VIDEOS = [_SERGEY, _ANNA, _ANNA, _SERGEY, _SERGEY, _ANNA]
 
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12 0 0v24z" fill="#fff"/></svg>'
@@ -48,6 +56,15 @@ def _body(name, text, date):
       </div>'''
 
 
+def dir_filter():
+    """Фильтр по направлениям (5 чипов без метки «Направление», макеты «Отзывы» и «Видеоотзывы»)."""
+    btns = "".join(
+        f'<button class="rv-chip{" is-on" if i == 0 else ""} js-rv-dir" type="button" data-dir="{key}" aria-pressed="{"true" if i == 0 else "false"}">{e(label)}</button>'
+        for i, (key, label) in enumerate(DIR_CHIPS)
+    )
+    return f'<div class="rv__dirs" role="group" aria-label="Фильтр по направлению"><div class="rv-chips">{btns}</div></div>'
+
+
 def toolbar(video):
     """«Только с видео» (переход между отзывами и видеоотзывами) и кнопка окна «Оставить отзыв»."""
     href, on = (R["otzyvy"], " is-on") if video else (R["video"], "")
@@ -58,14 +75,14 @@ def toolbar(video):
 
 
 def reviews_grid():
-    return "".join(f'''<article class="rv-item rv-card js-reveal" style="--i:{i % 2}">
+    return "".join(f'''<article class="rv-item rv-card js-reveal" style="--i:{i % 2}" data-dir="{dkey}">
       {_body(n, t, d)}
       {_doc(doc)}
-    </article>''' for i, (n, t, d, doc) in enumerate(REVIEWS))
+    </article>''' for i, (n, t, d, doc, dkey) in enumerate(REVIEWS))
 
 
 def videos_grid():
-    return "".join(f'''<article class="rv-item vrev js-reveal" style="--i:{i % 2}">
+    return "".join(f'''<article class="rv-item vrev js-reveal" style="--i:{i % 2}" data-dir="{dkey}">
       <div class="vrev__media" style="--mx:{mx}">
         <img src="{IMG}/{img}.webp" alt="{e(n)} — видеоотзыв" loading="{"eager" if i < 2 else "lazy"}" width="1536" height="{822 if img == "sergey" else 875}">
         <button class="vrev__play" type="button" aria-label="Смотреть видеоотзыв: {e(n)}">{PLAY}</button>
@@ -74,7 +91,7 @@ def videos_grid():
         {_body(n, t, d)}
         {_doc(doc)}
       </div>
-    </article>''' for i, (img, mx, n, t, d, doc) in enumerate(VIDEOS))
+    </article>''' for i, (img, mx, n, t, d, doc, dkey) in enumerate(VIDEOS))
 
 
 def modal():
@@ -109,8 +126,10 @@ def page(video):
     content = "\n".join([
         S.phead("Отзывы", [("отзывы", None)]),
         f'''<section class="rv wrap{" rv--video" if video else ""}" aria-label="{"Видеоотзывы" if video else "Отзывы пациентов"}">
+  {dir_filter()}
   {toolbar(video)}
   <div class="rv__grid">{grid}</div>
+  <p class="b rv__empty js-rv-empty" hidden>По выбранному направлению отзывов пока нет. Вы можете <button class="rv__empty-btn js-rmodal-open" type="button">оставить отзыв</button> или выбрать другое направление.</p>
   <div class="rv__more"><button class="btn btn--secondary" type="button">Показать ещё</button></div>
 </section>''',
         B.cta(),
