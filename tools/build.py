@@ -186,7 +186,7 @@ def mega():
             if all_label and key:
                 lis += f'<li class="mega__m-all"><a class="js-close" href="{R[key]}">{e(all_label)}</a></li>'
             groups.append(
-                f'''<div class="mega__group"><div class="mega__head-row"><a class="mega__head js-close" href="{head_href}">{e(title)} →</a><button class="mega__head-tog js-sub" type="button" aria-expanded="false" aria-label="Подразделы: {e(title)}">{CHEV}</button></div>
+                f'''<div class="mega__group"><div class="mega__head-row"><a class="mega__head js-close" href="{head_href}">{e(title)}</a><button class="mega__head-tog js-sub" type="button" aria-expanded="false" aria-label="Подразделы: {e(title)}">{CHEV}</button></div>
           <div class="mega__list-wrap"><ul class="mega__list">{lis}</ul></div></div>'''
             )
         cols.append(f'<div class="mega__col">{"".join(groups)}</div>')
