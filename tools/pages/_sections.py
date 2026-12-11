@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import build as B  # noqa: E402
+import layout as S  # noqa: E402
 from build import ARR, CHEV, KNOB, NB, e, snav  # noqa: E402,F401
 from routes import R  # noqa: E402
 
@@ -37,10 +38,10 @@ def hero(slug, mod, crumb, title, sub_d, sub_m, cta_d, cta_m, promos, big_w=2400
     """promos: [(картинка, строка 1, html второй строки)]. Разметка — как у страницы услуги (hero--svc)."""
     img = f"/assets/img/{slug}"
     items = "".join(f'<a class="promo__item" href="{R["biorevitalizaciya"] if a.startswith("Биоревитализация") else R["novost"]}"><img src="{img}/{p}.webp" alt="" width="80" height="100"><span>{e(a)}<br>{b}</span></a>' for p, a, b in promos)
-    crumbs = " ".join(['<a href="/">главная</a>', '<span>-</span>', f'<a href="{R["uslugi"]}">услуги</a>', '<span>-</span>', f'<span aria-current="page">{e(crumb)}</span>'])
+    trail = [("услуги", R["uslugi"]), (crumb, None)]
     sub = f'<span class="t-d">{e(sub_d)}</span><span class="t-m">{e(sub_m)}</span>' if sub_m != sub_d else e(sub_d)
     cta = f'<span class="t-d">{e(cta_d)}</span><span class="t-m">{e(cta_m)}</span>' if cta_m != cta_d else e(cta_d)
-    return f'''<nav class="crumbs-m" aria-label="Хлебные крошки"><a href="/">главная</a> / <a href="{R["uslugi"]}">услуги</a> / <span>{e(crumb)}</span></nav>
+    return f'''{S.render_crumbs(trail, nav_class="crumbs-m")}
 <div class="hero-band">
 <section class="hero hero--svc hero--{mod}" id="top">
   <div class="hero__media js-parallax">
@@ -52,7 +53,7 @@ def hero(slug, mod, crumb, title, sub_d, sub_m, cta_d, cta_m, promos, big_w=2400
   <div class="hero__shade"></div>
   <div class="hero__inner wrap">
     <div class="hero__text">
-      <nav class="crumbs rise" style="--i:0" aria-label="Хлебные крошки">{crumbs}</nav>
+      {S.render_crumbs(trail, nav_class="crumbs rise", extra_attrs='style="--i:0"')}
       <h1 class="h1 hero__title"><span class="ln"><span style="--i:1">{e(title)}</span></span></h1>
       <p class="bl hero__sub rise" style="--i:2">{sub}</p>
       <a class="btn btn--primary hero__cta rise" style="--i:3" href="#zapis">{cta}</a>
@@ -82,10 +83,12 @@ def intro(toc, lead, paras, mod):
 def island(toc):
     items = "".join(f'<li><a class="js-toc" href="#{sid}" data-toc="{sid}">{e(t)}</a></li>' for sid, t in toc)
     return f'''<div class="island js-island">
-  <ul class="island__list" id="island-list">{items}</ul>
-  <button class="island__btn" type="button" aria-expanded="false" aria-controls="island-list">
-    <span class="island__cur js-island-cur">{e(toc[0][1])}</span><span class="island__n js-island-n">1/{len(toc)}</span>{CHEV}
-  </button>
+  <div class="island__in">
+    <button class="island__btn" type="button" aria-expanded="false" aria-controls="island-list">
+      <span class="island__cur js-island-cur">{e(toc[0][1])}</span><span class="island__n js-island-n">1/{len(toc)}</span>{CHEV}
+    </button>
+    <ul class="island__list" id="island-list">{items}</ul>
+  </div>
 </div>'''
 
 

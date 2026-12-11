@@ -106,13 +106,149 @@ def page(title, content, *, css=(), desc="", preload=None, body_class="", js=(),
     return doc(title, body, css=css, desc=desc, preload=preload, body_class=body_class, js=js)
 
 
-def crumbs(trail):
-    """trail: [("услуги", R["uslugi"]), ("пациентам", None)] — «главная» добавляется сама; пункт без ссылки — текстом, последний — текущая страница."""
+CRUMB_CHEV = '<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+CRUMB_MENUS = {
+    "услуги": ("Все услуги", R["uslugi"], [
+        ("Пластическая хирургия", R["plastika"]),
+        ("Косметология", R["kosmetologiya"]),
+        ("Блефаропластика", R["blefaroplastika"]),
+        ("Ринопластика", R["rinoplastika"]),
+        ("Биоревитализация", R["biorevitalizaciya"]),
+        ("Проблемы и решения", R["problemy"]),
+        ("Оборудование", R["oborudovanie"]),
+    ]),
+    "пластическая хирургия": ("Все операции пластики", R["plastika"], [
+        ("Блефаропластика", R["blefaroplastika"]),
+        ("Ринопластика", R["rinoplastika"]),
+        ("Кейсы работ", R["keisy"]),
+        ("Врачи", R["vrachi"]),
+        ("Акции", R["akcii"]),
+    ]),
+    "пластика лица": ("Все услуги «Пластика лица»", R["plastika"], [
+        ("Блефаропластика", R["blefaroplastika"]),
+        ("Ринопластика", R["rinoplastika"]),
+        ("Кейсы работ", R["keisy"]),
+        ("Акции", R["akcii"]),
+    ]),
+    "косметология": ("Вся косметология", R["kosmetologiya"], [
+        ("Биоревитализация", R["biorevitalizaciya"]),
+        ("Средства по уходу", R["uhod"]),
+        ("Оборудование", R["oborudovanie"]),
+        ("Проблемы и решения", R["problemy"]),
+    ]),
+    "о клинике": ("О центре ОН КЛИНИК", R["administraciya"], [
+        ("Наши клиники", R["kliniki"]),
+        ("Администрация", R["administraciya"]),
+        ("Лицензии и сертификаты", R["licenzii"]),
+        ("Оборудование", R["oborudovanie"]),
+        ("СМИ о нас", R["smi"]),
+        ("Вакансии", R["vakansii"]),
+    ]),
+    "о центре": ("О центре ОН КЛИНИК", R["administraciya"], [
+        ("Наши клиники", R["kliniki"]),
+        ("Администрация", R["administraciya"]),
+        ("Лицензии и сертификаты", R["licenzii"]),
+        ("Оборудование", R["oborudovanie"]),
+        ("СМИ о нас", R["smi"]),
+        ("Вакансии", R["vakansii"]),
+    ]),
+    "наши клиники": ("Все клиники сети", R["kliniki"], [
+        ("Клиника на Таганской", R["klinika"]),
+        ("Лицензии и сертификаты", R["licenzii"]),
+        ("Врачи клиник", R["vrachi"]),
+    ]),
+    "врачи": ("Все врачи ОН КЛИНИК", R["vrachi"], [
+        ("Еременко Валерий Сергеевич", R["vrach"]),
+        ("Администрация клиники", R["administraciya"]),
+        ("Отзывы пациентов", R["otzyvy"]),
+    ]),
+    "пациентам": ("Раздел «Пациентам»", R["pacientam"], [
+        ("Кредит и рассрочка", R["kredit"]),
+        ("Вопрос-ответ", R["faq"]),
+        ("Средства по уходу", R["uhod"]),
+        ("Акции клиники", R["akcii"]),
+        ("Отзывы пациентов", R["otzyvy"]),
+        ("Beauty Блог", R["blog"]),
+    ]),
+    "акции": ("Все акции клиники", R["akcii"], [
+        ("Грудь «под ключ» — 260 000 ₽", R["lending"]),
+        ("Маммопластика со скидкой 50%", R["novost"]),
+        ("Ринопластика со скидкой 50%", R["rinoplastika"]),
+    ]),
+    "новости": ("Все новости клиники", R["novosti"], [
+        ("Результат ментопластики", R["novost_detail"]),
+        ("Акции клиники", R["akcii"]),
+        ("СМИ о нас", R["smi"]),
+        ("Beauty Блог", R["blog"]),
+    ]),
+    "кейсы": ("Все кейсы до / после", R["keisy"], [
+        ("Липосакция (пример кейса)", R["keis"]),
+        ("Блефаропластика", R["blefaroplastika"]),
+        ("Ринопластика", R["rinoplastika"]),
+    ]),
+    "оборудование": ("Всё оборудование клиники", R["oborudovanie"], [
+        ("Кислородная камера O2one-H810", R["apparat"]),
+        ("Косметология", R["kosmetologiya"]),
+    ]),
+    "проблемы и решения": ("Все проблемы и решения", R["problemy"], [
+        ("Носогубные складки", R["problema"]),
+        ("Биоревитализация", R["biorevitalizaciya"]),
+        ("Блефаропластика", R["blefaroplastika"]),
+        ("Ринопластика", R["rinoplastika"]),
+    ]),
+    "вакансии": ("Все вакансии ОН КЛИНИК", R["vakansii"], [
+        ("Врач пластический хирург", R["vakansiya"]),
+        ("Администрация", R["administraciya"]),
+        ("Наши клиники", R["kliniki"]),
+    ]),
+}
+
+
+def _crumb_is_current(item_label, cur_label):
+    if not cur_label:
+        return False
+    a = item_label.strip().lower()
+    b = cur_label.strip().lower()
+    return a == b or (len(b) >= 4 and a.startswith(b.split("(")[0].strip()))
+
+
+def render_crumbs(trail, nav_class="crumbs-in", extra_attrs=""):
+    """Хлебные крошки с выпадающим списком соседних разделов/услуг для промежуточных уровней."""
     last = len(trail) - 1
-    parts = ['<a href="/">главная</a>'] + [
-        f'<a href="{link}">{e(label)}</a>' if link else f'<span{" aria-current=\"page\"" if i == last else ""}>{e(label)}</span>'
-        for i, (label, link) in enumerate(trail)]
-    return f'<nav class="crumbs-in" aria-label="Хлебные крошки">{"".join(parts)}</nav>'
+    cur_label = trail[-1][0] if trail else ""
+    nodes = ['<a class="crumb-link" href="/">главная</a>']
+    for i, (label, link) in enumerate(trail):
+        menu = CRUMB_MENUS.get(label.strip().lower()) if i < last else None
+        if menu:
+            head_label, head_href, items = menu
+            links = []
+            for item_label, item_href in items:
+                cur_cls = " is-cur" if _crumb_is_current(item_label, cur_label) else ""
+                links.append(f'<a class="crumb-dd__link{cur_cls}" role="menuitem" href="{item_href}">{e(item_label)}</a>')
+            node = (
+                f'<span class="crumb-dd js-crumb-dd">'
+                f'<button class="crumb-dd__btn js-crumb-btn" type="button" aria-expanded="false" aria-haspopup="true">{e(label)}{CRUMB_CHEV}</button>'
+                f'<span class="crumb-dd__menu" role="menu">'
+                f'<a class="crumb-dd__head" role="menuitem" href="{head_href}">{e(head_label)}</a>'
+                f'<span class="crumb-dd__sep" aria-hidden="true"></span>'
+                f'{"".join(links)}</span></span>'
+            )
+        elif link and i < last:
+            node = f'<a class="crumb-link" href="{link}">{e(label)}</a>'
+        else:
+            aria = ' aria-current="page"' if i == last else ""
+            cls = ' class="crumb-cur"' if i == last else ' class="crumb-txt"'
+            node = f'<span{cls}{aria}>{e(label)}</span>'
+        nodes.append(node)
+    sep = '<span class="crumb-sep" aria-hidden="true">—</span>'
+    attrs = f" {extra_attrs.strip()}" if extra_attrs else ""
+    return f'<nav class="{nav_class}" aria-label="Хлебные крошки"{attrs}>{sep.join(nodes)}</nav>'
+
+
+def crumbs(trail):
+    """trail: [("услуги", R["uslugi"]), ("пациентам", None)] — «главная» добавляется сама; промежуточные уровни с меню раскрываются вниз."""
+    return render_crumbs(trail, nav_class="crumbs-in")
 
 
 def phead(title, trail, lead=None, extra=""):

@@ -70,12 +70,13 @@ def head(title, sid=None, extra="", line=True):
 
 
 def hero():
+    import layout as S
     promos = [("promo1", "Биоревитализация и мезотерапия", '<b>со скидкой 20%</b>'),
               ("promo2", "Приём косметолога", '<b>бесплатно</b> для первичных пациентов'),
               ("promo1", "Курс от 3 процедур", '<b>подарок</b> — диагностика кожи')]
     items = "".join(f'<a class="promo__item" href="{R["novost"]}"><img src="{IMG}/{p}.webp" alt="" width="80" height="100"><span>{e(a)}<br>{b}</span></a>' for p, a, b in promos)
-    crumbs = " ".join(['<a href="/">главная</a>', '<span>-</span>', f'<a href="{R["uslugi"]}">услуги</a>', '<span>-</span>', f'<a href="{R["kosmetologiya"]}">косметология</a>', '<span>-</span>', '<span aria-current="page">биоревитализация</span>'])
-    return f'''<nav class="crumbs-m" aria-label="Хлебные крошки"><a href="/">главная</a> / <a href="{R['uslugi']}">услуги</a> / <a href="{R['kosmetologiya']}">косметология</a> / <span>биоревитализация</span></nav>
+    trail = [("услуги", R["uslugi"]), ("косметология", R["kosmetologiya"]), ("биоревитализация", None)]
+    return f'''{S.render_crumbs(trail, nav_class="crumbs-m")}
 <div class="hero-band">
 <section class="hero hero--svc" id="top">
   <div class="hero__media js-parallax">
@@ -87,7 +88,7 @@ def hero():
   <div class="hero__shade"></div>
   <div class="hero__inner wrap">
     <div class="hero__text">
-      <nav class="crumbs rise" style="--i:0" aria-label="Хлебные крошки">{crumbs}</nav>
+      {S.render_crumbs(trail, nav_class="crumbs rise", extra_attrs='style="--i:0"')}
       <h1 class="h1 hero__title"><span class="ln"><span style="--i:1">Биоревитализация</span></span></h1>
       <p class="bl hero__sub rise" style="--i:2">Инъекции гиалуроновой кислоты возвращают коже влагу изнутри: работают с плотностью, тонусом и мелкими морщинами, не меняя черты лица</p>
       <a class="btn btn--primary hero__cta rise" style="--i:3" href="#zapis"><span class="t-d">Записаться на консультацию</span><span class="t-m">Записаться на бесплатную консультацию</span></a>
@@ -282,19 +283,21 @@ def media():
 def island():
     items = "".join(f'<li><a class="js-toc" href="#{sid}" data-toc="{sid}">{e(t)}</a></li>' for sid, t in TOC)
     return f'''<div class="island js-island">
-  <ul class="island__list" id="island-list">{items}</ul>
-  <button class="island__btn" type="button" aria-expanded="false" aria-controls="island-list">
-    <span class="island__cur js-island-cur">{e(TOC[0][1])}</span><span class="island__n js-island-n">{f"1/{len(TOC)}"}</span>{B.CHEV}
-  </button>
+  <div class="island__in">
+    <button class="island__btn" type="button" aria-expanded="false" aria-controls="island-list">
+      <span class="island__cur js-island-cur">{e(TOC[0][1])}</span><span class="island__n js-island-n">{f"1/{len(TOC)}"}</span>{B.CHEV}
+    </button>
+    <ul class="island__list" id="island-list">{items}</ul>
+  </div>
 </div>'''
 
 
 def page():
     import layout as S
     body = "\n".join([
-        B.header(), '<main class="page page--svc">', hero(), intro(), indications(), zones(), steps(), course(), prices(),
+        B.header(), '<main class="page page--svc">', hero(), island(), intro(), indications(), zones(), steps(), course(), prices(),
         equipment(), procedures(), preparation(), results(), cases(), opinion(), contra(), B.doctors(), why(), B.awards(),
-        faq(), media(), B.cta(), B.reviews(), B.addresses(), "</main>", B.footer(), island()])
+        faq(), media(), B.cta(), B.reviews(), B.addresses(), "</main>", B.footer()])
     return S.doc("Биоревитализация — ОН КЛИНИК", body, css=["service.css"], body_class="svc",
                  desc="Тестовая страница услуги ОН КЛИНИК: биоревитализация.",
                  preload=(f"{IMG}/hero-1440.webp 1440w, {IMG}/hero.webp 2400w", "100vw"))

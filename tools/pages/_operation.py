@@ -62,20 +62,14 @@ def more_btn(label, href="#", cls="btn btn--secondary"):
 # ---------- первый экран ----------
 def hero(P):
     s = P["slug"]
-    trail = [("пластическая хирургия", R["plastika"]), ("пластика лица", "#"), (P["crumb"], None)]
-    parts = ['<a href="/">главная</a>']
-    for label, link in trail:
-        parts.append("<span>-</span>")
-        parts.append(f'<a href="{link}">{e(label)}</a>' if link else f'<span aria-current="page">{e(label)}</span>')
-    parts_m = ['<a href="/">главная</a>'] + [
-        f'<a href="{link}">{e(label)}</a>' if link else f'<span aria-current="page">{e(label)}</span>' for label, link in trail]
+    trail = [("услуги", R["uslugi"]), ("пластическая хирургия", R["plastika"]), ("пластика лица", R["plastika"]), (P["crumb"], None)]
     title = "".join(f'<span class="ln"><span style="--i:{i + 1}">{e(t)}</span></span>' for i, t in enumerate(P["h1"]))
     promo = []
     for i, (name, red, rest) in enumerate(P["promos"], 1):
         img_name = f"promo{((i - 1) % 2) + 1}"
         promo.append((img_name, f'{e(name)}<br><b>{e(money(red))}</b>{e(money(rest))}'))
     items = "".join(f'<a class="promo__item" href="{R["novost"]}"><img src="{img(s, p)}" alt="" width="80" height="100"><span>{t}</span></a>' for p, t in promo)
-    return f'''<nav class="crumbs-m" aria-label="Хлебные крошки">{" / ".join(parts_m)}</nav>
+    return f'''{S.render_crumbs(trail, nav_class="crumbs-m")}
 <div class="hero-band hero-band--op">
 <section class="hero hero--svc hero--op" id="top">
   <div class="hero__media">
@@ -87,7 +81,7 @@ def hero(P):
   <div class="hero__shade"></div>
   <div class="hero__inner wrap">
     <div class="hero__text">
-      <nav class="crumbs rise" style="--i:0" aria-label="Хлебные крошки">{" ".join(parts)}</nav>
+      {S.render_crumbs(trail, nav_class="crumbs rise", extra_attrs='style="--i:0"')}
       <h1 class="h1 hero__title">{title}</h1>
       <p class="bl hero__sub rise" style="--i:2">{e(P["sub"])}</p>
       <a class="btn btn--primary hero__cta rise" style="--i:3" href="#zapis">Записаться на бесплатную консультацию</a>
@@ -117,10 +111,12 @@ def island(P):
     order = ["ob-usluge", "oblast", "cel", "metodiki", "statistika", "protivopokazaniya"]
     items = "".join(f'<li><a class="js-toc" href="#{sid}" data-toc="{sid}">{e(pairs[sid])}</a></li>' for sid in order)
     return f'''<div class="island js-island">
-  <ul class="island__list" id="island-list">{items}</ul>
-  <button class="island__btn" type="button" aria-expanded="false" aria-controls="island-list">
-    <span class="island__cur js-island-cur">{e(P["toc"][0])}</span><span class="island__n js-island-n">1/{len(P["toc"])}</span>{B.CHEV}
-  </button>
+  <div class="island__in">
+    <button class="island__btn" type="button" aria-expanded="false" aria-controls="island-list">
+      <span class="island__cur js-island-cur">{e(P["toc"][0])}</span><span class="island__n js-island-n">1/{len(P["toc"])}</span>{B.CHEV}
+    </button>
+    <ul class="island__list" id="island-list">{items}</ul>
+  </div>
 </div>'''
 
 
@@ -491,7 +487,8 @@ def verified(slug, doc, published, updated):
 
 def page(P, blocks):
     s = P["slug"]
-    content = "\n".join(blocks + [island(P)])
+    ordered = blocks[:1] + [island(P)] + blocks[1:]
+    content = "\n".join(ordered)
     return f'{s}.html', S.page(P["doc_title"], content, css=CSS, desc=P["desc"],
                                        preload=(f'{img(s, "hero-1024")} 1024w, {img(s, "hero")} 1920w', "(max-width: 1920px) 100vw, 1920px"),
                                        body_class="svc op", main_class="page--svc page--op", inner=False)
