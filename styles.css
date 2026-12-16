@@ -131,6 +131,10 @@ body.is-locked { overflow: hidden; }
 /* ---------- появление при прокрутке ---------- */
 .js .js-reveal { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(2px); transition: opacity .56s var(--ease-out), transform .56s var(--ease-out), filter .56s var(--ease-out); transition-delay: calc(min(var(--i, 0), 6) * 55ms); }
 .js .js-reveal.is-in { opacity: 1; transform: none; filter: blur(0); }
+.js .track > .js-reveal,
+.js .docs > .js-reveal,
+.js .dirs > .js-reveal,
+.js .stats > .js-reveal { transform: none; filter: none; }
 .js .js-reveal--fade { transform: scale(1.025); filter: none; clip-path: inset(0 0 8% 0); transition: opacity .65s var(--ease-drawer), transform .7s var(--ease-drawer), clip-path .7s var(--ease-drawer); }
 .js .js-reveal--fade.is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
 .js .js-reveal--zoom { transform: scale(.95); filter: blur(2px); }
@@ -368,7 +372,7 @@ body.is-locked { overflow: hidden; }
 .sec-btn { padding-top: 50px; padding-bottom: 60px; }
 
 /* ---------- примеры работ ---------- */
-.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-top: 6px; padding-bottom: 22px; }
+.track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-top: 6px; padding-bottom: 22px; }
 .track::-webkit-scrollbar { display: none; }
 .track > * { scroll-snap-align: start; flex: none; }
 .cases { gap: 182px; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
@@ -744,7 +748,7 @@ body.is-locked { overflow: hidden; }
   .dir__btn { height: auto; padding: 0; background: none; box-shadow: none; font-size: 16px; }
   .dots--dirs { padding-bottom: 40px; }
 
-  .docs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 20px; scrollbar-width: none; scroll-padding-inline: 20px; }
+  .docs { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; gap: 12px; padding: 2px 20px 6px; scrollbar-width: none; scroll-padding-inline: 20px; -webkit-overflow-scrolling: touch; }
   .docs::-webkit-scrollbar { display: none; }
   .doc { width: 280px; flex: none; flex-direction: column; padding: 0; gap: 0; scroll-snap-align: start; overflow: hidden; }
   .doc__side { display: contents; }
