@@ -59,11 +59,13 @@ CMODAL = f'''<div class="rmodal js-cmodal" id="cmodal" aria-hidden="true">
   </div>
 </div>'''
 
+ASSET_V = "20261216"
+
 def doc(title, body, *, css=(), desc="", preload=None, body_class="", js=()):
     """Полный HTML-документ. Пути к файлам — от корня сайта."""
     if 'id="zapis"' not in body:  # формы записи на странице нет — ведём к форме на Главной
         body = body.replace('href="#zapis"', 'href="/#zapis"')
-    links = "\n".join(f'<link rel="stylesheet" href="/{c.lstrip("/")}">' for c in ("styles.css", *css))
+    links = "\n".join(f'<link rel="stylesheet" href="/{c.lstrip("/")}?v={ASSET_V}">' for c in ("styles.css", *css))
     if isinstance(preload, (tuple, list)):
         srcset, sizes = preload
         pre = f'\n<link rel="preload" as="image" imagesrcset="{e(srcset)}" imagesizes="{e(sizes)}" media="(min-width: 768px)">'
@@ -71,7 +73,7 @@ def doc(title, body, *, css=(), desc="", preload=None, body_class="", js=()):
         pre = f'\n<link rel="preload" href="/{preload.lstrip("/")}" as="image" media="(min-width: 768px)">'
     else:
         pre = ""
-    scripts = "\n".join(f'<script src="/{j.lstrip("/")}" defer></script>' for j in ("app.js", *js))
+    scripts = "\n".join(f'<script src="/{j.lstrip("/")}?v={ASSET_V}" defer></script>' for j in ("app.js", *js))
     cls = f' class="{body_class}"' if body_class else ""
     return f'''<!doctype html>
 <html lang="ru">
