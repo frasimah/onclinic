@@ -218,15 +218,34 @@
     }, { passive: true });
   }
 
-  /* появление блоков при прокрутке */
+  /* появление блоков при прокрутке (включая прямой переход по #anchor и быстрый скролл) */
+  const reveals = $$(".js-reveal");
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
       en.target.classList.add("is-in");
       io.unobserve(en.target);
     });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-  $$(".js-reveal").forEach((el) => io.observe(el));
+  }, { rootMargin: "0px 0px -4% 0px", threshold: 0.01 });
+  reveals.forEach((el) => io.observe(el));
+
+  const revealVisible = () => {
+    const cutoff = innerHeight + 120;
+    reveals.forEach((el) => {
+      if (el.classList.contains("is-in")) return;
+      if (el.getBoundingClientRect().top <= cutoff) {
+        el.classList.add("is-in");
+        io.unobserve(el);
+      }
+    });
+  };
+  let revRaf = 0;
+  const schedReveal = () => { cancelAnimationFrame(revRaf); revRaf = requestAnimationFrame(revealVisible); };
+  addEventListener("scroll", schedReveal, { passive: true });
+  addEventListener("hashchange", () => setTimeout(revealVisible, 60));
+  addEventListener("load", () => { revealVisible(); setTimeout(revealVisible, 180); });
+  revealVisible();
+  setTimeout(revealVisible, 150);
 
   /* счётчики */
   const countIO = new IntersectionObserver((entries) => {

@@ -32,9 +32,9 @@ STEPS = [
 ]
 
 CASES = [
-    ("/assets/img/keis/hero-before.webp", "/assets/img/keis/hero-after.webp", 477, 415, "Через 7 месяцев после операции", "Пластика тела, увеличение груди", "Глебова Юлия Борисовна"),
-    ("/assets/img/keis/p1-before.webp", "/assets/img/keis/p1-after.webp", 635, 445, "Через 7 месяцев после операции", "Пластика тела, увеличение груди", "Глебова Юлия Борисовна"),
-    ("/assets/img/keis/p2-before.webp", "/assets/img/keis/p2-after.webp", 621, 435, "Через 8 месяцев после операции", "Пластика тела, увеличение груди", "Глебова Юлия Борисовна"),
+    ("/assets/img/keis/hero-before.webp", "/assets/img/keis/hero-after.webp", 477, 415, "Через 7 месяцев после операции", "Пластика тела, увеличение груди (анатомические импланты)", "Глебова Юлия Борисовна"),
+    ("/assets/img/keis/p1-before.webp", "/assets/img/keis/p1-after.webp", 635, 445, "Через 6 месяцев после операции", "Пластика тела, эндопротезирование молочных желёз", "Глебова Юлия Борисовна"),
+    ("/assets/img/keis/p2-before.webp", "/assets/img/keis/p2-after.webp", 621, 435, "Через 8 месяцев после операции", "Пластика тела, увеличение груди с вертикальной подтяжкой", "Глебова Юлия Борисовна"),
 ]
 
 TERMS = [
@@ -66,9 +66,9 @@ FAQ = [
 ]
 
 OTHER_PROMOS = [
-    ("Маммопластика со скидкой 50%", "Увеличение, уменьшение или подтяжка груди со скидкой 50% до 30 сентября.", "до 30 сентября 2026", R["novost"]),
-    ("Блефаропластика", f"Омоложение глаз — от 63{NB}250{NB}₽ вместо 126{NB}500{NB}₽.", "до 30 сентября 2026", R["novost"]),
-    ("Омоложение Heleo 4", f"«Всё лицо» — 7{NB}480{NB}₽, «лицо + шея» — 9{NB}090{NB}₽. Без реабилитации.", "до 30 сентября 2026", R["novost"]),
+    ("/assets/img/akcii/p03.webp", "Маммопластика со скидкой 50%", "Увеличение, уменьшение или подтяжка груди со скидкой 50% до 30 сентября.", "до 30 сентября 2026", R["novost"]),
+    ("/assets/img/akcii/p04.webp", "Блефаропластика", f"Омоложение глаз — от 63{NB}250{NB}₽ вместо 126{NB}500{NB}₽.", "до 30 сентября 2026", R["novost"]),
+    ("/assets/img/akcii/p19.webp", "Омоложение Heleo 4", f"«Всё лицо» — 7{NB}480{NB}₽, «лицо + шея» — 9{NB}090{NB}₽. Без реабилитации.", "до 30 сентября 2026", R["novost"]),
 ]
 
 
@@ -135,9 +135,12 @@ def doctors():
     import re
     html = B.doctors().replace(">Врачи<", ">Врачи, участвующие в акции<", 1)
     cards = re.findall(r'<article class="doc .*?</article>', html, flags=re.S)
+    picked = [c for c in cards if "Еременко" in c or "Глебова" in c]
+    if len(picked) < 2:
+        picked = cards[:2]
     return f'''<section class="lsec sec-line">
   <div class="sec-head wrap"><h2 class="h2 js-reveal">Врачи, участвующие в акции</h2></div>
-  <div class="docs wrap ldocs-grid">{"".join(cards[:2])}</div>
+  <div class="docs wrap ldocs-grid">{"".join(picked[:2])}</div>
 </section>'''
 
 
@@ -197,13 +200,16 @@ def addresses():
 
 def other_promos():
     cards = "".join(f'''<article class="lother-card js-reveal" style="--i:{i}">
-      <div class="lother-card__top">
-        <span class="lother-card__date">{e(until)}</span>
-        <h3 class="h4">{e(title)}</h3>
-        <p class="b muted">{e(desc)}</p>
+      <a class="lother-card__media" href="{href}"><img src="{img}" alt="{e(title)}" width="580" height="326" loading="lazy"></a>
+      <div class="lother-card__body">
+        <div class="lother-card__top">
+          <span class="lother-card__date">{e(until)}</span>
+          <h3 class="h4">{e(title)}</h3>
+          <p class="b muted">{e(desc)}</p>
+        </div>
+        <a class="btn btn--secondary" href="{href}">Подробнее</a>
       </div>
-      <a class="btn btn--secondary" href="{href}">Подробнее</a>
-    </article>''' for i, (title, desc, until, href) in enumerate(OTHER_PROMOS))
+    </article>''' for i, (img, title, desc, until, href) in enumerate(OTHER_PROMOS))
     return f'''<section class="lsec sec-line lother-sec">
   <div class="wrap">{head("Другие акции")}</div>
   <div class="lother wrap">{cards}</div>

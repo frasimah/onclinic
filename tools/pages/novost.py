@@ -13,7 +13,7 @@ from build import e  # noqa: E402
 from routes import R  # noqa: E402
 
 SLUG = "novost"
-TITLE = [("Новая акция поможет воплотить вашу мечту: грудь «под ключ» за ", False), ("260 000 ₽", True)]
+TITLE = [("Новая акция поможет воплотить вашу мечту: грудь «под ключ» за ", False), ("260\u00a0000\u00a0₽", True)]
 LABEL = "АКЦИЯ  ·  14 июля 2026"
 LEAD = "Акция проходит в клиниках на Таганской и Новом Арбате с 8 по 30 июня 2026 года."
 TEXT = [
@@ -38,7 +38,7 @@ OTHER_DATE = "до 30 сентября 2026"
 def head():
     plain = "".join(t for t, _ in TITLE)
     html = S.phead(plain, [("акции", R["akcii"]), ("грудь «под ключ»", None)])
-    html = html.replace(f">{e(plain)}</h1>", f'>{N.rich(TITLE)}</h1>\n  <p class="nw-hero-disc">Скидка до 50% · 260 000 ₽</p>')
+    html = html.replace(f">{e(plain)}</h1>", f'>{N.rich(TITLE)}</h1>\n  <p class="nw-hero-disc">Скидка до 50% — 260\u00a0000\u00a0₽</p>')
     return html.replace('<h1 class="h1 phead__title"', f'<p class="nw-label">{e(LABEL)}</p>\n  <h1 class="h1 phead__title"', 1)
 
 

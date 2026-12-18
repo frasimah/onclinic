@@ -85,7 +85,11 @@
 
 /* другие акции */
 .lother { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.lother-card { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; padding: clamp(20px, 2vw, 32px); border: 1px solid var(--line); border-radius: 2px; background: #fff; }
+.lother-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 2px; background: #fff; overflow: hidden; }
+.lother-card__media { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--light); }
+.lother-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.lother-card:hover .lother-card__media img { transform: scale(1.03); }
+.lother-card__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 20px; padding: clamp(20px, 2vw, 28px); }
 .lother-card__top { display: grid; gap: 12px; }
 .lother-card__date { display: inline-flex; justify-self: start; padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px; font-size: 13px; line-height: 18px; color: var(--gray); }
 

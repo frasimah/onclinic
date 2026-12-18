@@ -234,7 +234,17 @@ button.ktag--more { cursor: pointer; font-weight: 500; color: var(--graphite); }
 .krev__doc { margin: 0; }
 .krev__doc a { font-weight: 500; transition: color .2s; }
 .krev__doc a:hover { color: var(--accent); }
+
+/* фотогалерея наград на странице кейса (3820:10597) */
+.kaw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-bottom: 60px; }
+.kaw-card { margin: 0; display: grid; gap: 12px; align-content: start; }
+.kaw-card__media { aspect-ratio: 336 / 252; padding: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 2px; background: #F7F7F7; overflow: hidden; }
+.kaw-card__media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+@media (max-width: 1199px) {
+  .kaw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 767px) {
   .krev { padding-bottom: 28px; }
   .krev__card { padding: 20px; gap: 16px; }
+  .kaw-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 32px; }
 }

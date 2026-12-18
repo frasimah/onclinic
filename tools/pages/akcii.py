@@ -78,7 +78,7 @@ def special():
     </article>''' for i, (t, d, b) in enumerate(SPECIAL))
     t, d, b = HINT
     cards += f'''<article class="nw-spec nw-spec--photo js-reveal" style="--i:2">
-      <img class="nw-spec__bg" src="/assets/img/{SLUG}/special.webp" alt="" loading="lazy" width="1160" height="492">
+      <img class="nw-spec__bg" src="/assets/img/{SLUG}/p01.webp" alt="" loading="lazy" width="1160" height="652">
       <div class="nw-spec__glass">
         <div class="nw-spec__text"><h3 class="h4">{e(t)}</h3><p class="b nw-spec__desc">{e(d)}</p></div>
         <a class="btn btn--secondary nw-spec__btn" href="#">{e(b)}</a>

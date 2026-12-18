@@ -64,10 +64,16 @@ EXPERT = [
     "При выборе размера и формы импланта важно учитывать не только пожелания, но и биомеханические параметры: ширину грудной клетки, толщину подкожной жировой клетчатки, эластичность кожи и симметрию тканей. Профессиональный расчет этих параметров обеспечивает не только красоту, но и долговечность результата.",
 ]
 PRICES = [
-    ("Эндопротезирование молочных желез (без стоимости имплантов)", f"от 110{NB}270 руб.", f"220{NB}540 руб."),
-    ("Эндопротезирование молочных желез с мастопексией", f"от 165{NB}000 руб.", None),
-    ("Риносептопластика 1 категория сложности", f"440{NB}000 руб.", None),
-    ("Риносептопластика 3 категория сложности", f"1{NB}046{NB}400 руб.", None),
+    ("Эндопротезирование молочных желез (без стоимости имплантатов)", f"от 110{NB}270 руб.", f"220{NB}540 руб."),
+    ("Эндопротезирование молочных желез с мастопексией (имплант + подтяжка)", f"от 220{NB}530 руб.", f"441{NB}060 руб."),
+    ("Мастопексия (подтяжка мышц груди без импланта), 1 категория сложности", f"83{NB}650 руб.", f"167{NB}300 руб."),
+    ("Реэндопротезирование молочных желез (без стоимости имплантатов)", f"380{NB}220 руб.", None),
+]
+AWARD_GALLERY = [
+    ("/assets/img/klinika-taganskaya/aw-lotos.webp", "«Хрустальный лотос», 2025 — лучшая клиника пластической хирургии"),
+    ("/assets/img/klinika-taganskaya/aw-gracia.webp", "«Грация», 2025"),
+    ("/assets/img/klinika-taganskaya/aw-mysurgeon.webp", "My Surgeon, 2025"),
+    ("/assets/img/klinika-taganskaya/aw-kp.webp", "Рейтинг КП, 2025"),
 ]
 ACT = ["Обратите внимание! Консультация пластического хирурга бесплатно! Консультация вас ни к чему не обязывает, но позволит "
        "задать вопросы и снять сомнения.",
@@ -214,13 +220,18 @@ def clinic_trust():
         '<div class="sec-head wrap"><h2 class="h2 js-reveal">Достижения и награды клиники</h2></div>\n  <div class="awards wrap">',
         1,
     )
+    gal = "".join(
+        f'<figure class="kaw-card"><div class="kaw-card__media"><img src="{img}" alt="{e(cap)}" loading="lazy" width="336" height="252"></div><figcaption class="b muted">{e(cap)}</figcaption></figure>'
+        for img, cap in AWARD_GALLERY
+    )
+    gallery_html = f'<div class="kaw-grid wrap">{gal}</div>'
     stats_html = B.stats().replace(
         '<div class="stats wrap ',
         '<div class="sec-head wrap"><h2 class="h2 js-reveal">Почему выбирают нас</h2></div>\n  <div class="stats wrap ',
         1,
     )
     tour = f'<div class="sec-btn wrap ktour"><a class="btn btn--secondary" href="{R["klinika"]}">Смотреть 3D-тур</a></div>'
-    return awards_html + "\n" + stats_html + "\n" + tour
+    return awards_html + "\n" + gallery_html + "\n" + stats_html + "\n" + tour
 
 
 def build():

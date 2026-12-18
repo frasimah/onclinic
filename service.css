@@ -149,9 +149,11 @@
   .media { flex-wrap: wrap; justify-content: flex-start; }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
-  .hero--svc .hero__inner { padding-top: 40px; }
+  .hero--svc .hero__inner { padding-top: 36px; }
   .hero--svc .hero__title { margin-top: 0; }
-  .hero--svc .crumbs { color: #fff; }
+  .hero--svc .crumbs { color: var(--gray); }
+  .hero--svc .crumbs .crumb-sep { color: var(--line); }
+  .hero--svc .crumbs .crumb-link:hover, .hero--svc .crumbs .crumb-dd__btn:hover, .hero--svc .crumbs .crumb-dd.is-open .crumb-dd__btn { color: var(--graphite); }
 }
 @media (max-width: 1023px) {
   .intro { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 48px; }

@@ -80,8 +80,11 @@ def hero():
         f'<a class="promo__item" href="{R["novost"]}"><img src="{IMG}/{p}.webp" alt="" width="80" height="100"><span>{e(a)}<br>{b}</span></a>'
         for p, a, b in promos
     )
-    crumbs = S.crumbs([("проблемы и решения", R["problemy"]), ("носогубные складки", None)])
-    return f'''<div class="crumbs-m">{crumbs}</div>
+    trail = [("проблемы и решения", R["problemy"]), ("носогубные складки", None)]
+    crumbs_desk = S.render_crumbs(trail, nav_class="crumbs rise")
+    crumbs_mob = S.render_crumbs(trail, nav_class="crumbs-m")
+    return f'''{crumbs_mob}
+<div class="hero-band">
 <section class="hero hero--svc">
   <div class="hero__media">
     <picture>
@@ -92,7 +95,7 @@ def hero():
   <div class="hero__shade"></div>
   <div class="hero__inner wrap">
     <div class="hero__text">
-      {crumbs}
+      {crumbs_desk}
       <h1 class="h1 hero__title"><span class="ln"><span style="--i:1">Носогубные складки</span></span></h1>
       <p class="bl hero__sub rise" style="--i:2">Причины появления, стадии выраженности и современные способы коррекции в ОН КЛИНИК: от контурной пластики до аппаратного и нитевого лифтинга.</p>
       <a class="btn btn--primary hero__cta rise" style="--i:3" href="#zapis">Записаться на консультацию</a>
@@ -102,6 +105,7 @@ def hero():
 <div class="promo rise js-carousel" style="--i:5">
   <div class="promo__head"><h2 class="h4">Акции</h2>{snav("Акции")}</div>
   <div class="promo__list track js-track">{items}</div>
+</div>
 </div>'''
 
 
@@ -272,7 +276,18 @@ def advantages():
         '<section class="sec-line js-spy" id="pochemu-my">\n  <div class="sec-head wrap"><h2 class="h2 js-reveal">Почему выбирают нас</h2></div>',
         1,
     )
+    stats_html = stats_html.replace("опытных пластических хирургов", "профильных отделений клиники")
     return stats_html + "\n" + B.awards()
+
+
+def reviews():
+    import re
+    html = B.reviews()
+    m = re.search(r'(\s*<div class="sec-btn wrap">.*?</div>)', html, flags=re.S)
+    if m:
+        btn = m.group(1)
+        html = html.replace(btn, "", 1).replace('\n  <ul class="trust wrap">', f'{btn}\n  <ul class="trust wrap">', 1)
+    return html
 
 
 def other_problems():
@@ -303,7 +318,7 @@ def build():
         stages(), text_causes(), stats(), text_method(),
         services(), cases_html, text_care(),
         faq(), verified(),
-        advantages(), B.reviews(), docs_html,
+        advantages(), reviews(), docs_html,
         B.cta(), other_problems(), B.addresses(),
         "</main>", B.footer(),
     ])
