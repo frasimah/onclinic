@@ -78,7 +78,7 @@
 .sx-ak__title { margin-top: 24px; }
 .sx-ak__price { margin-top: 31px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
 .sx-ak__price .h4 { color: var(--accent); white-space: nowrap; }
-.sx-ak__price s { text-decoration: none; white-space: nowrap; }
+.sx-ak__price s { text-decoration: line-through; white-space: nowrap; }
 .sx-ak__body > .sx-more { margin-top: 30px; }
 
 /* «Почему выбирают нас» и три награды — блоки Главной */
@@ -161,7 +161,7 @@
 .sx-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0; font: 400 18px/24px var(--sans); color: var(--graphite); }
 .sx-search input::placeholder { color: var(--gray); opacity: 1; }
 .sx-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; padding-inline: var(--gutter); overflow: visible; }
-.sx-filter { display: inline-flex; align-items: center; padding: 4px 0; border: 0; border-bottom: 1px solid transparent; font-size: 18px; line-height: 24px; color: var(--graphite); text-decoration: none; transition: color .2s, border-color .2s; }
+.sx-filter { display: inline-flex; align-items: center; padding: 4px 0; border: 0; font-size: 18px; line-height: 24px; color: var(--graphite); text-decoration: underline dotted rgba(16,16,16,.55); text-underline-offset: 6px; text-decoration-thickness: 1px; transition: color .2s, text-decoration-color .2s; }
 .sx-filter:hover { color: var(--accent); text-decoration-color: currentColor; }
 .sx-row__tog svg { width: 20px; height: 20px; flex: none; }
 
@@ -181,7 +181,8 @@
 .sx-row__name .arr { display: none; }
 .sx-row__price { grid-column: 2; display: flex; align-items: baseline; gap: 20px; white-space: nowrap; }
 .sx-row__now { font: 400 var(--fs-h4)/var(--lh-h4) var(--serif); }
-.sx-row__price s { text-decoration: none; }
+.sx-row__price--sale .sx-row__now, .sx-row__price:has(s) .sx-row__now { color: var(--accent); }
+.sx-row__price s { text-decoration: line-through; }
 .sx-row__btn { grid-column: 3; }
 .sx-row__tog { grid-column: 4; width: 44px; height: 44px; margin-right: -12px; display: grid; place-items: center; cursor: pointer; }
 .sx-row__tog svg { transition: transform .3s var(--ease); }
@@ -207,6 +208,8 @@ button.sx-row__tog:hover { color: var(--accent); }
   .sx-row:hover .sx-row__name,
   .sx-row:hover .sx-row__name:hover,
   .sx-row:hover .sx-row__now,
+  .sx-row:hover .sx-row__price--sale .sx-row__now,
+  .sx-row:hover .sx-row__price:has(s) .sx-row__now,
   .sx-row:hover .sx-row__tog,
   .sx-row:hover button.sx-row__tog:hover { color: #fff; }
   .sx-row:hover .sx-row__price s { color: rgba(255, 255, 255, .55); }

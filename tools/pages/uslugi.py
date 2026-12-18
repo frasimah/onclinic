@@ -53,7 +53,8 @@ CATS = [
 
 def row(it):
     lv, name = it["level"], it["name"]
-    price = f'<p class="sx-row__price"><span class="sx-row__now">{it["price"]}</span>{f'<s class="lbl muted">{it["old"]}</s>' if it["old"] else ""}</p>' if it["price"] else ""
+    p_cls = "sx-row__price sx-row__price--sale" if it["old"] else "sx-row__price"
+    price = f'<p class="{p_cls}"><span class="sx-row__now">{it["price"]}</span>{f'<s class="lbl muted">{it["old"]}</s>' if it["old"] else ""}</p>' if it["price"] else ""
     tog = ""
     expandable = lv < 2 and bool(it["children"])
     if lv < 2:

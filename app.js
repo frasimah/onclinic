@@ -203,19 +203,30 @@
     }
   }
 
-  /* параллакс фото первого экрана */
+  /* параллакс фото первого экрана: сдвигаем только внутренний <picture>, чтобы .hero__media (overflow: hidden) не вылезал за границы .hero */
   const par = $(".js-parallax");
   if (par && !reduce) {
-    let ticking = false;
-    addEventListener("scroll", () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = Math.min(scrollY, innerHeight);
-        par.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+    const parTarget = par.querySelector("picture") || par.querySelector("img");
+    if (parTarget) {
+      const desktopPar = matchMedia("(min-width: 1200px)");
+      let ticking = false;
+      const updatePar = () => {
         ticking = false;
-      });
-    }, { passive: true });
+        if (!desktopPar.matches) {
+          parTarget.style.transform = "";
+          return;
+        }
+        const y = Math.min(scrollY, innerHeight);
+        parTarget.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+      };
+      addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(updatePar);
+      }, { passive: true });
+      addEventListener("resize", updatePar, { passive: true });
+      updatePar();
+    }
   }
 
   /* появление блоков при прокрутке (включая прямой переход по #anchor и быстрый скролл) */
