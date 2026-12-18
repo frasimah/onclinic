@@ -175,6 +175,26 @@ def expert():
 </section>'''
 
 
+def patient_review():
+    return f'''<section class="krev sec-line">
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Отзыв пациента</h2></div>
+  <div class="wrap">
+    <article class="krev__card js-reveal">
+      <div class="krev__head">
+        <span class="krev__ava" aria-hidden="true">И</span>
+        <div class="krev__meta">
+          <p class="h4">Ирина</p>
+          <p class="cap muted">25 сентября 2023</p>
+        </div>
+        <span class="krev__tag">Маммопластика</span>
+      </div>
+      <p class="b krev__text">Доктор Еременко проводил мне маммопластику в марте 23 года. Все прошло благополучно, швы спустя 3 месяца тоненькие и едва заметны. Формой я осталась довольна, хотя случай мой был непростой — грудь с асимметрией. Врач рекомендовал анатомические импланты, хотя я изначально шла за круглыми. Но я очень рада что послушала врача, сейчас понимаю, что так намного лучше с моей фигурой. Исправно хожу на осмотры. Мне и врачу получившийся результат нравится.</p>
+      <p class="b krev__doc"><span class="muted">Врач:</span> <a href="{R["vrach"]}">Еременко Валерий Сергеевич</a></p>
+    </article>
+  </div>
+</section>'''
+
+
 def prices():
     items = "".join(
         f'''<div class="kprice__item js-reveal" style="--i:{i}">
@@ -195,8 +215,8 @@ def clinic_trust():
         1,
     )
     stats_html = B.stats().replace(
-        '<div class="stats wrap"',
-        '<div class="sec-head wrap"><h2 class="h2 js-reveal">Почему выбирают нас</h2></div>\n  <div class="stats wrap"',
+        '<div class="stats wrap ',
+        '<div class="sec-head wrap"><h2 class="h2 js-reveal">Почему выбирают нас</h2></div>\n  <div class="stats wrap ',
         1,
     )
     tour = f'<div class="sec-btn wrap ktour"><a class="btn btn--secondary" href="{R["klinika"]}">Смотреть 3D-тур</a></div>'
@@ -204,7 +224,7 @@ def clinic_trust():
 
 
 def build():
-    content = "\n".join([hero(), why(), expert(), patients(), prices(), clinic_trust(), like(), B.cta(), other(), B.addresses()])
+    content = "\n".join([hero(), why(), expert(), patients(), patient_review(), prices(), clinic_trust(), like(), B.cta(), other(), B.addresses()])
     return f"{SLUG}.html", S.page(f"{TITLE} — ОН КЛИНИК", content, css=["css/cases.css"], js=["js/cases.js"],
                                   main_class="page--keis", desc=f"{TITLE}: фото до и после, истории пациенток.")
 

@@ -55,6 +55,25 @@ BLOCKS = [
 PRICE = f"от 41{NB}825{NB}₽"
 OLD = f"319{NB}390 руб."
 PRICES = [("Маммопластика (пластика груди)", PRICE, OLD), ("Липосакция", PRICE, OLD), ("Абдоминопластика", PRICE, OLD), ("Круропластика", PRICE, OLD)]
+PROMOS = [
+    ("/assets/img/plasticheskaya-hirurgiya/ak1.webp", "до 31 августа", "Грудь «под ключ»", f"260{NB}000{NB}₽", f"380{NB}000{NB}₽", R["lending"]),
+    ("/assets/img/plasticheskaya-hirurgiya/ak2.webp", "до 31 августа", "Ринопластика «под ключ»", f"199{NB}000{NB}₽", f"395{NB}430{NB}₽", R["novost"]),
+    ("/assets/img/plasticheskaya-hirurgiya/ak3.webp", "до 31 августа", "Блефаропластика −20%", f"63{NB}250{NB}₽", f"126{NB}500{NB}₽", R["novost"]),
+]
+PROBLEMS = [
+    ("Маммопластика", "Увеличение и коррекция формы грудных желёз", R["plastika"]),
+    ("Блефаропластика", "Устраняем морщины, мешки и асимметрию век", R["blefaroplastika"]),
+    ("Липосакция", "Удаление локальных жировых отложений", R["plastika"]),
+    ("Абдоминопластика", "Плоский живот и подтянутая кожа", R["plastika"]),
+    ("Риносептопластика", "Комбинированное вмешательство для одновременной коррекции формы и функции", R["rinoplastika"]),
+]
+ACHIEVEMENTS = [
+    ("/assets/img/klinika-taganskaya/aw-lotos.webp", "Премия «Хрустальный лотос» — лучшая клиника пластической хирургии"),
+    ("/assets/img/klinika-taganskaya/aw-gracia.webp", "Международная премия «Грация» в области красоты и здоровья"),
+    ("/assets/img/klinika-taganskaya/aw-mysurgeon.webp", "Национальная премия My Surgeon в области пластической хирургии"),
+    ("/assets/img/klinika-taganskaya/aw-kp.webp", "Рейтинг «Комсомольской правды» — лучшие клиники и специалисты"),
+    ("/assets/img/klinika-taganskaya/aw-minzdrav.webp", "Благодарность Министерства здравоохранения РФ"),
+]
 VIDEOS = [("video1", "Реэндопротезирование молочных желез. Замена имплантов в ОН КЛИНИК"), ("video2", "Уменьшение груди")]
 
 ARR12 = '<svg class="arr12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M10 8V2H4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -82,11 +101,11 @@ def head():
         <a class="btn btn--secondary dr-rev" href="{R['otzyvy']}">{e(REVIEWS)} {ARR}</a>
         <p class="dr-metro"><span class="dr-metro__lbl">Ведёт приём:</span><i class="dr-metro__dot" aria-hidden="true"></i>м.{NB}Арбатская</p>
       </div>
-      <blockquote class="dr-quote js-reveal"><img src="{ICO}/quote.svg" alt="" width="50" height="40"><p class="h3">{e(QUOTE)}</p></blockquote>
       <div class="dr-spec"><h2 class="h4">Специализация</h2><div class="dr-spec__list">{spec}</div></div>
       <div class="dr-awards track">{awards}</div>
     </div>
   </div>
+  <blockquote class="dr-quote js-reveal"><img src="{ICO}/quote.svg" alt="" width="50" height="40"><p class="h3">{e(QUOTE)}</p></blockquote>
 </section>'''
 
 
@@ -104,11 +123,51 @@ def prices():
     rows = ['<li class="dr-price__row dr-price__row--one"><span class="bl dr-price__name">Первичный прием</span><span class="h4">0 ₽</span></li>']
     for name, price, old in PRICES:
         rows.append(f'''<li class="dr-price__row"><span class="bl dr-price__name">{e(name)}</span>
-      <span class="dr-price__cost"><span class="h4">{price}</span><s class="dr-price__old">{old}</s></span>
+      <span class="dr-price__cost"><span class="h4 dr-price__sale">{price}</span><s class="dr-price__old">{old}</s></span>
       <a class="btn btn--secondary dr-price__btn" href="#zapis">Подробнее</a></li>''')
     return f'''<section class="sec-line dr-prices">
-  <div class="sec-head wrap"><h2 class="h2 js-reveal">Прайс-лист</h2></div>
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Стоимость услуг врача</h2></div>
   <div class="wrap"><ul class="dr-price">{"".join(rows)}</ul></div>
+</section>'''
+
+
+def promos():
+    cards = "".join(f'''<article class="dr-promo js-reveal" style="--i:{i}">
+      <a class="dr-promo__media" href="{href}"><img src="{img}" alt="{e(title)}" loading="lazy" width="580" height="870"></a>
+      <div class="dr-promo__body">
+        <span class="dr-promo__date">{e(until)}</span>
+        <h3 class="h3 dr-promo__title">{e(title)}</h3>
+        <p class="dr-promo__price"><span class="h4 dr-promo__sale">{price}</span><s class="dr-promo__old">{old}</s></p>
+        <a class="btn btn--secondary dr-promo__btn" href="{href}">Подробнее об акции</a>
+      </div>
+    </article>''' for i, (img, until, title, price, old, href) in enumerate(PROMOS))
+    return f'''<section class="sec-line dr-promos-sec">
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Акции, в которых участвует врач</h2></div>
+  <div class="dr-promos wrap">{cards}</div>
+</section>'''
+
+
+def problems():
+    cards = "".join(f'''<article class="dr-prob js-reveal" style="--i:{i}">
+      <div class="dr-prob__top">
+        <h3 class="h4">{e(title)}</h3>
+        <p class="b muted">{e(desc)}</p>
+      </div>
+      <a class="btn btn--secondary dr-prob__btn" href="{href}">Подробнее</a>
+    </article>''' for i, (title, desc, href) in enumerate(PROBLEMS))
+    return f'''<section class="sec-line dr-probs-sec js-carousel">
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Какие проблемы решает врач</h2>{snav("Какие проблемы решает врач")}</div>
+  <div class="track dr-probs js-track">{cards}</div>
+</section>'''
+
+
+def achievements():
+    cards = "".join(f'''<figure class="dr-ach-card">
+      <img src="{img}" alt="{e(alt)}" loading="lazy" width="336" height="252">
+    </figure>''' for img, alt in ACHIEVEMENTS)
+    return f'''<section class="sec-line dr-ach-sec js-carousel">
+  <div class="sec-head wrap"><h2 class="h2 js-reveal">Награды и достижения</h2>{snav("Награды и достижения")}</div>
+  <div class="track dr-ach js-track">{cards}</div>
 </section>'''
 
 
@@ -143,7 +202,7 @@ def diplomas():
 
 
 def build():
-    content = "\n".join([head(), about(), prices(), B.cases(), videos(), reviews(), diplomas(), B.cta(), B.addresses()])
+    content = "\n".join([head(), about(), prices(), promos(), problems(), B.cases(), videos(), reviews(), diplomas(), achievements(), B.cta(), B.addresses()])
     return f"{SLUG}.html", S.page(f"{NAME} — ОН КЛИНИК", content, css=["css/people.css"], main_class="people vrach",
                                   desc="Тестовая страница ОН КЛИНИК: врач.", preload=f"{IMG}/photo.webp")
 

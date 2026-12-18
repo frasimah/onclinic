@@ -41,8 +41,9 @@
 .dr-metro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 500; font-size: 18px; line-height: 24px; }
 .dr-metro__lbl { color: var(--gray); font-size: 14px; line-height: 20px; }
 .dr-metro__dot { width: 14px; height: 14px; flex: none; border-radius: 50%; background: linear-gradient(90deg, #1DBBEE 50%, #225CC0 50%); }
-.dr-quote { margin: 0; display: grid; justify-items: start; gap: 24px; padding: 50px 0; border-top: 1px solid var(--line); }
+.dr-quote { margin: 50px 0 0; display: grid; justify-items: start; gap: 24px; padding: 50px 0 0; border-top: 1px solid var(--line); }
 .dr-quote img { width: 50px; height: 40px; }
+.dr-quote p { max-width: 1560px; }
 .dr-spec { display: grid; gap: 20px; padding: 50px 0 40px; border-top: 1px solid var(--line); }
 .dr-spec__list { display: flex; flex-wrap: wrap; gap: 12px; }
 .dr-spec__item { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px 12px 18px; border: 1px solid var(--graphite); border-radius: 2px; font-weight: 500; font-size: 18px; line-height: 24px; transition: color .2s, border-color .2s; }
@@ -68,8 +69,37 @@
 .dr-price__row { display: flex; align-items: center; gap: 40px; min-height: 96px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .dr-price__name { flex: 1; min-width: 0; }
 .dr-price__cost { display: flex; align-items: baseline; gap: 20px; white-space: nowrap; }
+.dr-price__sale { color: var(--accent); }
 .dr-price__old { color: var(--gray); font-weight: 500; font-size: 18px; line-height: 24px; }
 .dr-price__btn { flex: none; }
+
+/* акции, в которых участвует врач */
+.dr-promos-sec { padding-bottom: 60px; }
+.dr-promos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.dr-promo { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 2px; background: #fff; overflow: hidden; }
+.dr-promo__media { display: block; aspect-ratio: 580 / 870; overflow: hidden; background: var(--light); }
+.dr-promo__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.dr-promo:hover .dr-promo__media img { transform: scale(1.03); }
+.dr-promo__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(20px, 2vw, 32px); }
+.dr-promo__date { display: inline-flex; padding: 6px 12px; border: 1px solid var(--line); border-radius: 2px; font-size: 14px; line-height: 18px; color: var(--gray); }
+.dr-promo__title { margin: 0; }
+.dr-promo__price { display: flex; align-items: baseline; gap: 14px; margin-top: auto; }
+.dr-promo__sale { color: var(--accent); }
+.dr-promo__old { color: var(--gray); font-size: 18px; line-height: 24px; }
+.dr-promo__btn { margin-top: 4px; }
+
+/* какие проблемы решает врач */
+.dr-probs-sec { padding-bottom: 60px; }
+.dr-probs { gap: 0; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+.dr-prob { width: clamp(290px, 23.5vw, 430px); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 28px; padding: 8px 30px 12px; border-left: 1px solid var(--line); }
+.dr-prob__top { display: grid; gap: 12px; }
+.dr-prob__btn { margin-top: auto; }
+
+/* награды и достижения */
+.dr-ach-sec { padding-bottom: 60px; }
+.dr-ach { gap: var(--gap); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+.dr-ach-card { width: clamp(240px, 18vw, 336px); aspect-ratio: 336 / 252; margin: 0; padding: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 2px; background: #F7F7F7; overflow: hidden; }
+.dr-ach-card img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 
 /* видео с участием врача */
 .dr-vids-sec { padding-bottom: 60px; }
@@ -122,6 +152,7 @@
 }
 @media (max-width: 1023px) {
   .dr-about { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dr-promos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dr-vid__play { left: 16px; bottom: 16px; width: 48px; height: 48px; }
   .dr-vid__play img { width: 15px; height: 16px; }
 }
@@ -186,6 +217,16 @@
   .dr-list { padding-left: 24px; }
 
   .dr-prices { padding-bottom: 28px; }
+  .dr-promos-sec { padding-bottom: 28px; }
+  .dr-promos { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .dr-promo__body { padding: 20px; gap: 12px; }
+  .dr-promo__btn { width: 100%; justify-content: center; }
+  .dr-probs-sec { padding-bottom: 28px; }
+  .dr-probs { gap: 12px; }
+  .dr-prob { width: 280px; padding: 20px; border: 1px solid var(--line); border-radius: 2px; background: #fff; gap: 20px; }
+  .dr-ach-sec { padding-bottom: 28px; }
+  .dr-ach { gap: 12px; }
+  .dr-ach-card { width: 240px; }
   .dr-price { border-top: 0; }
   .dr-price__row { flex-wrap: wrap; gap: 8px 12px; min-height: 0; padding: 16px 0; }
   .dr-price__row:last-child { border-bottom: 0; }
