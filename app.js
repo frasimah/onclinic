@@ -703,3 +703,17 @@
     if (ev.key === "Escape") items.forEach((el) => setOpen(el, false, false));
   });
 })();
+
+/* мобильный спойлер «Читать больше» на текстовых блоках */
+(() => {
+  document.querySelectorAll(".js-spoiler").forEach((box) => {
+    const btn = box.querySelector(".js-spoiler-btn");
+    const lbl = box.querySelector(".js-spoiler-lbl");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const open = box.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      if (lbl) lbl.textContent = open ? "Свернуть" : "Читать больше";
+    });
+  });
+})();

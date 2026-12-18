@@ -161,7 +161,7 @@
 .sx-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0; font: 400 18px/24px var(--sans); color: var(--graphite); }
 .sx-search input::placeholder { color: var(--gray); opacity: 1; }
 .sx-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; padding-inline: var(--gutter); overflow: visible; }
-.sx-filter { display: inline-flex; align-items: center; padding: 4px 0; border: 0; font-size: 18px; line-height: 24px; color: var(--graphite); text-decoration: underline dotted rgba(16,16,16,.55); text-underline-offset: 6px; text-decoration-thickness: 1px; transition: color .2s, text-decoration-color .2s; }
+.sx-filter { display: inline-flex; align-items: center; padding: 4px 0; border: 0; border-bottom: 1px solid transparent; font-size: 18px; line-height: 24px; color: var(--graphite); text-decoration: none; transition: color .2s, border-color .2s; }
 .sx-filter:hover { color: var(--accent); text-decoration-color: currentColor; }
 .sx-row__tog svg { width: 20px; height: 20px; flex: none; }
 
