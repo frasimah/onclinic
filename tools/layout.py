@@ -59,7 +59,7 @@ CMODAL = f'''<div class="rmodal js-cmodal" id="cmodal" aria-hidden="true">
   </div>
 </div>'''
 
-ASSET_V = "20261218c"
+ASSET_V = "20261218d"
 
 def doc(title, body, *, css=(), desc="", preload=None, body_class="", js=()):
     """Полный HTML-документ. Пути к файлам — от корня сайта."""

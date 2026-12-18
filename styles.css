@@ -581,8 +581,10 @@ body.is-locked { overflow: hidden; }
   .sdrop__grid { column-gap: 40px; }
   .sdrop__col + .sdrop__col::before { left: -20px; }
 }
-@media (max-width: 1279px) {
+@media (max-width: 1349px) {
   .hdr__contacts { display: none; }
+}
+@media (max-width: 1279px) {
   .hdr__bar { gap: 16px; }
   .hdr__nav { gap: 16px; font-size: 16px; line-height: 22px; }
 }
